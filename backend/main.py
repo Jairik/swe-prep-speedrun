@@ -2,7 +2,7 @@
 
 import json
 from contextlib import asynccontextmanager
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,8 +13,8 @@ from agents.base import (
     build_lesson_prompt,
     get_agent,
     list_available_agents,
+    run_agent_response,
     run_agent_complete,
-    run_agent_stream,
 )
 from services.question_generator import extract_json_array, save_generated_items
 from db import repository
@@ -63,15 +63,35 @@ class AgentRequest(BaseModel):
     user_answer: str = ""
     user_code: str = ""
     preferred_agent: str = "auto"
+    regenerate: bool = False
 
 
 class SettingsUpdate(BaseModel):
     settings: dict[str, str]
 
 
+QuestionDifficulty = Literal["easy", "medium", "hard", "super hard", "crazy hard"]
+
+
 class GenerateLessonRequest(BaseModel):
     count: int = 3
     preferred_agent: str = "auto"
+    difficulty: QuestionDifficulty = "medium"
+
+
+class AgentInfo(BaseModel):
+    name: str
+    label: str
+    command: str
+    available: bool
+    path: str
+
+
+class AgentHealthResponse(BaseModel):
+    agents: list[AgentInfo]
+    preferred: str
+    resolved_agent: str | None
+    any_available: bool
 
 
 @app.get("/api/dashboard")
@@ -128,12 +148,11 @@ def submit_answer(item_id: str, body: SubmitRequest) -> dict[str, Any]:
     result = grade_conceptual(item["content"], body.answer)
     repository.upsert_completion(
         item_id,
-        status="completed" if result["correct"] else "review",
+        status="completed",
         score=result["score"],
         increment_attempts=True,
     )
-    if result["correct"]:
-        repository.log_activity()
+    repository.log_activity()
     return result
 
 
@@ -199,8 +218,13 @@ async def agent_action(action: str, body: AgentRequest):
     }
 
     async def event_stream():
-        async for chunk in run_agent_stream(action, context, preferred):
-            yield f"data: {json.dumps({'text': chunk})}\n\n"
+        response = await run_agent_response(
+            action,
+            context,
+            preferred,
+            bypass_cache=body.regenerate,
+        )
+        yield f"data: {json.dumps({'response': response})}\n\n"
         yield "data: {\"done\": true}\n\n"
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
@@ -221,7 +245,7 @@ def update_settings(body: SettingsUpdate) -> dict[str, str]:
 
 
 @app.get("/api/agents/health")
-def agents_health() -> list[dict[str, str | bool]]:
+def agents_health() -> AgentHealthResponse:
     """Check which local agent CLIs are available."""
     preferred = repository.get_setting("preferred_agent", "auto")
     agents = list_available_agents()
@@ -250,7 +274,7 @@ async def generate_lesson(topic_id: str, body: GenerateLessonRequest) -> dict[st
             "No local agent CLI available. Install codex, claude, or agy.",
         )
 
-    prompt = build_lesson_prompt(topic, count)
+    prompt = build_lesson_prompt(topic, count, body.difficulty)
     raw = await run_agent_complete(prompt, preferred)
 
     try:
@@ -264,7 +288,11 @@ async def generate_lesson(topic_id: str, body: GenerateLessonRequest) -> dict[st
     if not questions:
         raise HTTPException(422, "Agent returned an empty question list.")
 
-    created = save_generated_items(topic_id, questions[:count])
+    created = save_generated_items(
+        topic_id,
+        questions[:count],
+        default_difficulty=body.difficulty,
+    )
     agent = get_agent(preferred)
     return {
         "created": len(created),

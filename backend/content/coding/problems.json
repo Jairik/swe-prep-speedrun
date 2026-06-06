@@ -7,14 +7,20 @@
       "difficulty": "foundations",
       "content": {
         "prompt": "Given an integer array nums and target, return indices of two numbers that add up to target. Complete the blanks.",
-        "hints": ["Use a hash map for complement lookup", "Store value -> index as you scan"],
+        "hints": [
+          "Use a hash map for complement lookup",
+          "Store value -> index as you scan"
+        ],
         "scaffold_python": "def two_sum(nums, target):\n    first_index = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in first_index:\n            return [first_index[need], i]\n        # BLANK: store current value's index\n    return []",
         "scaffold_cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> firstIndex;\n    for (int i = 0; i < nums.size(); i++) {\n        int need = target - nums[i];\n        if (firstIndex.count(need)) {\n            return {firstIndex[need], i};\n        }\n        // BLANK: store current value's index\n    }\n    return {};\n}",
         "reference_python": "def two_sum(nums, target):\n    first_index = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in first_index:\n            return [first_index[need], i]\n        first_index[x] = i\n    return []",
         "reference_cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> firstIndex;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int need = target - nums[i];\n        if (firstIndex.count(need)) return {firstIndex[need], i};\n        firstIndex[nums[i]] = i;\n    }\n    return {};\n}",
         "tests_python": "import unittest\nfrom solution import two_sum\n\nclass TestTwoSum(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(sorted(two_sum([2, 7, 11, 15], 9)), [0, 1])\n    def test_duplicates(self):\n        self.assertEqual(sorted(two_sum([3, 3], 6)), [0, 1])\n",
         "tests_cpp": "void run_tests() {\n    vector<int> a = {2,7,11,15};\n    auto r = twoSum(a, 9);\n    assert(r.size() == 2);\n    vector<int> b = {3,3};\n    auto r2 = twoSum(b, 6);\n    assert(r2.size() == 2);\n}",
-        "tags": ["hash-map", "array"]
+        "tags": [
+          "hash-map",
+          "array"
+        ]
       }
     },
     {
@@ -26,7 +32,10 @@
         "prompt": "Explain how this solution finds the longest substring without repeating characters.",
         "reference_python": "def length_of_longest_substring(s):\n    last_seen = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best",
         "reference_cpp": "int lengthOfLongestSubstring(string s) {\n    unordered_map<char,int> lastSeen;\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        char ch = s[right];\n        if (lastSeen.count(ch) && lastSeen[ch] >= left)\n            left = lastSeen[ch] + 1;\n        lastSeen[ch] = right;\n        best = max(best, right - left + 1);\n    }\n    return best;\n}",
-        "tags": ["sliding-window", "string"]
+        "tags": [
+          "sliding-window",
+          "string"
+        ]
       }
     },
     {
@@ -36,14 +45,20 @@
       "difficulty": "core",
       "content": {
         "prompt": "Given intervals, merge overlaps. Complete the merge logic.",
-        "hints": ["Sort by start time", "Extend last interval when overlap occurs"],
+        "hints": [
+          "Sort by start time",
+          "Extend last interval when overlap occurs"
+        ],
         "scaffold_python": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda p: p[0])\n    merged = [intervals[0][:]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            # BLANK: extend the merged interval\n        else:\n            merged.append([start, end])\n    return merged",
         "scaffold_cpp": "vector<vector<int>> mergeIntervals(vector<vector<int>>& intervals) {\n    if (intervals.empty()) return {};\n    sort(intervals.begin(), intervals.end());\n    vector<vector<int>> merged = {intervals[0]};\n    for (int i = 1; i < intervals.size(); i++) {\n        auto& last = merged.back();\n        if (intervals[i][0] <= last[1]) {\n            // BLANK\n        } else merged.push_back(intervals[i]);\n    }\n    return merged;\n}",
         "reference_python": "def merge_intervals(intervals):\n    if not intervals: return []\n    intervals.sort(key=lambda p: p[0])\n    merged = [intervals[0][:]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged",
         "reference_cpp": "vector<vector<int>> mergeIntervals(vector<vector<int>>& intervals) {\n    if (intervals.empty()) return {};\n    sort(intervals.begin(), intervals.end());\n    vector<vector<int>> merged = {intervals[0]};\n    for (int i = 1; i < (int)intervals.size(); i++) {\n        auto& last = merged.back();\n        if (intervals[i][0] <= last[1]) last[1] = max(last[1], intervals[i][1]);\n        else merged.push_back(intervals[i]);\n    }\n    return merged;\n}",
         "tests_python": "import unittest\nfrom solution import merge_intervals\n\nclass TestMerge(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(merge_intervals([[1,3],[2,6],[8,10],[9,12]]), [[1,6],[8,12]])\n    def test_touch(self):\n        self.assertEqual(merge_intervals([[1,4],[4,5]]), [[1,5]])\n",
         "tests_cpp": "void run_tests() {\n    vector<vector<int>> a = {{1,3},{2,6},{8,10},{9,12}};\n    auto r = mergeIntervals(a);\n    assert(r.size() == 2);\n    vector<vector<int>> b = {{1,4},{4,5}};\n    auto r2 = mergeIntervals(b);\n    assert(r2[0][1] == 5);\n}",
-        "tags": ["intervals", "sorting"]
+        "tags": [
+          "intervals",
+          "sorting"
+        ]
       }
     },
     {
@@ -60,7 +75,10 @@
           "Enqueue left and right children when non-null"
         ],
         "reference_python": "from collections import deque\n\ndef level_order(root):\n    if root is None: return []\n    q = deque([root])\n    result = []\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left: q.append(node.left)\n            if node.right: q.append(node.right)\n        result.append(level)\n    return result",
-        "tags": ["bfs", "tree"]
+        "tags": [
+          "bfs",
+          "tree"
+        ]
       }
     },
     {
@@ -71,7 +89,11 @@
       "content": {
         "prompt": "Explain how this grid DFS solution counts islands.",
         "reference_python": "def num_islands(grid):\n    if not grid or not grid[0]: return 0\n    rows, cols = len(grid), len(grid[0])\n    islands = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != '1': continue\n            islands += 1\n            stack = [(r, c)]\n            grid[r][c] = '0'\n            while stack:\n                cr, cc = stack.pop()\n                for nr, nc in ((cr+1,cc),(cr-1,cc),(cr,cc+1),(cr,cc-1)):\n                    if 0<=nr<rows and 0<=nc<cols and grid[nr][nc]=='1':\n                        grid[nr][nc] = '0'\n                        stack.append((nr, nc))\n    return islands",
-        "tags": ["graph", "dfs", "grid"]
+        "tags": [
+          "graph",
+          "dfs",
+          "grid"
+        ]
       }
     },
     {
@@ -81,14 +103,20 @@
       "difficulty": "core",
       "content": {
         "prompt": "Return fewest coins to make amount, or -1 if impossible. Complete the DP recurrence.",
-        "hints": ["dp[0] = 0", "For each total, try each coin"],
+        "hints": [
+          "dp[0] = 0",
+          "For each total, try each coin"
+        ],
         "scaffold_python": "def coin_change(coins, amount):\n    inf = amount + 1\n    dp = [0] + [inf] * amount\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                # BLANK: update dp[total]\n    return -1 if dp[amount] == inf else dp[amount]",
         "scaffold_cpp": "int coinChange(vector<int>& coins, int amount) {\n    int inf = amount + 1;\n    vector<int> dp(amount + 1, inf);\n    dp[0] = 0;\n    for (int total = 1; total <= amount; total++) {\n        for (int coin : coins) {\n            if (coin <= total) {\n                // BLANK\n            }\n        }\n    }\n    return dp[amount] == inf ? -1 : dp[amount];\n}",
         "reference_python": "def coin_change(coins, amount):\n    inf = amount + 1\n    dp = [0] + [inf] * amount\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                dp[total] = min(dp[total], dp[total - coin] + 1)\n    return -1 if dp[amount] == inf else dp[amount]",
         "reference_cpp": "int coinChange(vector<int>& coins, int amount) {\n    int inf = amount + 1;\n    vector<int> dp(amount + 1, inf);\n    dp[0] = 0;\n    for (int t = 1; t <= amount; t++)\n        for (int c : coins)\n            if (c <= t) dp[t] = min(dp[t], dp[t - c] + 1);\n    return dp[amount] == inf ? -1 : dp[amount];\n}",
         "tests_python": "import unittest\nfrom solution import coin_change\n\nclass TestCoin(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(coin_change([1,2,5], 11), 3)\n    def test_impossible(self):\n        self.assertEqual(coin_change([2], 3), -1)\n",
         "tests_cpp": "void run_tests() {\n    vector<int> c = {1,2,5};\n    assert(coinChange(c, 11) == 3);\n    vector<int> c2 = {2};\n    assert(coinChange(c2, 3) == -1);\n}",
-        "tags": ["dp", "tabulation"]
+        "tags": [
+          "dp",
+          "tabulation"
+        ]
       }
     },
     {
@@ -98,14 +126,592 @@
       "difficulty": "foundations",
       "content": {
         "prompt": "Return array where each element is sum of itself and immediate neighbors (missing neighbors = 0).",
-        "hints": ["Preallocate output", "Handle first/last indices"],
+        "hints": [
+          "Preallocate output",
+          "Handle first/last indices"
+        ],
         "scaffold_python": "def neighbor_sums(nums):\n    n = len(nums)\n    out = [0] * n\n    for i in range(n):\n        out[i] = nums[i]\n        if i > 0:\n            # BLANK: add left neighbor\n        if i + 1 < n:\n            # BLANK: add right neighbor\n    return out",
         "scaffold_cpp": "vector<int> neighborSums(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> out(n, 0);\n    for (int i = 0; i < n; i++) {\n        out[i] = nums[i];\n        if (i > 0) out[i] += nums[i-1];\n        if (i + 1 < n) out[i] += nums[i+1];\n    }\n    return out;\n}",
         "reference_python": "def neighbor_sums(nums):\n    n = len(nums)\n    out = [0] * n\n    for i in range(n):\n        out[i] = nums[i]\n        if i > 0: out[i] += nums[i-1]\n        if i + 1 < n: out[i] += nums[i+1]\n    return out",
         "reference_cpp": "vector<int> neighborSums(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> out(n, 0);\n    for (int i = 0; i < n; i++) {\n        out[i] = nums[i];\n        if (i > 0) out[i] += nums[i-1];\n        if (i + 1 < n) out[i] += nums[i+1];\n    }\n    return out;\n}",
         "tests_python": "import unittest\nfrom solution import neighbor_sums\n\nclass TestNeighbor(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(neighbor_sums([4,0,1,-2,3]), [4,5,-1,2,1])\n    def test_empty(self):\n        self.assertEqual(neighbor_sums([]), [])\n",
         "tests_cpp": "void run_tests() {\n    vector<int> a = {4,0,1,-2,3};\n    auto r = neighborSums(a);\n    assert(r[1] == 5);\n    vector<int> e;\n    auto r2 = neighborSums(e);\n    assert(r2.empty());\n}",
-        "tags": ["array", "implementation"]
+        "tags": [
+          "array",
+          "implementation"
+        ]
+      }
+    },
+    {
+      "id": "code-complexity-easy",
+      "topic_id": "coding-complexity",
+      "type": "explain_code",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Explain the time and space complexity of this function and why.",
+        "reference_python": "def count_pairs_with_sum(nums, target):\n    count = 0\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                count += 1\n    return count",
+        "tags": [
+          "complexity",
+          "brute-force"
+        ],
+        "reference_cpp": "int countPairsWithSum(vector<int>& nums, int target) {\n    int count = 0;\n    for (int i = 0; i < (int)nums.size(); i++)\n        for (int j = i + 1; j < (int)nums.size(); j++)\n            if (nums[i] + nums[j] == target) count++;\n    return count;\n}"
+      }
+    },
+    {
+      "id": "code-complexity-medium",
+      "topic_id": "coding-complexity",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Rewrite the O(n^2) duplicate check as an O(n) solution using a set. Complete the blank.",
+        "hints": [
+          "A set gives O(1) average membership tests",
+          "Return as soon as you see a repeat"
+        ],
+        "scaffold_python": "def has_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        pass  # BLANK: record that we've now seen x\n    return False",
+        "scaffold_cpp": "#include <unordered_set>\nbool hasDuplicate(vector<int>& nums) {\n    unordered_set<int> seen;\n    for (int x : nums) {\n        if (seen.count(x)) return true;\n        // BLANK: record x as seen\n    }\n    return false;\n}",
+        "reference_python": "def has_duplicate(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        seen.add(x)\n    return False",
+        "reference_cpp": "#include <unordered_set>\nbool hasDuplicate(vector<int>& nums) {\n    unordered_set<int> seen;\n    for (int x : nums) {\n        if (seen.count(x)) return true;\n        seen.insert(x);\n    }\n    return false;\n}",
+        "tests_python": "import unittest\nfrom solution import has_duplicate\n\nclass TestHasDuplicate(unittest.TestCase):\n    def test_dup(self):\n        self.assertTrue(has_duplicate([1, 2, 3, 1]))\n    def test_unique(self):\n        self.assertFalse(has_duplicate([1, 2, 3, 4]))\n    def test_empty(self):\n        self.assertFalse(has_duplicate([]))\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {1,2,3,1};\n    assert(hasDuplicate(a) == true);\n    vector<int> b = {1,2,3,4};\n    assert(hasDuplicate(b) == false);\n}",
+        "tags": [
+          "complexity",
+          "hash-set"
+        ]
+      }
+    },
+    {
+      "id": "code-complexity-hard",
+      "topic_id": "coding-complexity",
+      "type": "fill_blank",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Answer multiple range-sum queries on a static array in O(1) each after O(n) preprocessing. Each query is a pair (i, j) asking for the sum of nums[i..j] inclusive. Complete the prefix-sum build.",
+        "hints": [
+          "prefix[k] = sum of the first k elements",
+          "sum(i..j) = prefix[j+1] - prefix[i]"
+        ],
+        "scaffold_python": "def range_sums(nums, queries):\n    prefix = [0]\n    for x in nums:\n        pass  # BLANK: extend the prefix-sum array\n    out = []\n    for i, j in queries:\n        out.append(prefix[j + 1] - prefix[i])\n    return out",
+        "scaffold_cpp": "#include <utility>\nvector<int> rangeSums(vector<int>& nums, vector<pair<int,int>>& queries) {\n    vector<int> prefix(nums.size() + 1, 0);\n    for (int k = 0; k < (int)nums.size(); k++) {\n        // BLANK: prefix[k+1] = prefix[k] + nums[k]\n    }\n    vector<int> out;\n    for (auto& q : queries) out.push_back(prefix[q.second + 1] - prefix[q.first]);\n    return out;\n}",
+        "reference_python": "def range_sums(nums, queries):\n    prefix = [0]\n    for x in nums:\n        prefix.append(prefix[-1] + x)\n    out = []\n    for i, j in queries:\n        out.append(prefix[j + 1] - prefix[i])\n    return out",
+        "reference_cpp": "#include <utility>\nvector<int> rangeSums(vector<int>& nums, vector<pair<int,int>>& queries) {\n    vector<int> prefix(nums.size() + 1, 0);\n    for (int k = 0; k < (int)nums.size(); k++) {\n        prefix[k+1] = prefix[k] + nums[k];\n    }\n    vector<int> out;\n    for (auto& q : queries) out.push_back(prefix[q.second + 1] - prefix[q.first]);\n    return out;\n}",
+        "tests_python": "import unittest\nfrom solution import range_sums\n\nclass TestRangeSums(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(range_sums([1,2,3,4,5], [(0,2),(1,3),(0,4)]), [6, 9, 15])\n    def test_single(self):\n        self.assertEqual(range_sums([3], [(0,0)]), [3])\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> nums = {1,2,3,4,5};\n    vector<pair<int,int>> q = {{0,2},{1,3},{0,4}};\n    auto r = rangeSums(nums, q);\n    assert(r[0]==6 && r[1]==9 && r[2]==15);\n}",
+        "tags": [
+          "complexity",
+          "prefix-sum"
+        ]
+      }
+    },
+    {
+      "id": "code-complexity-super",
+      "topic_id": "coding-complexity",
+      "type": "explain_code",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Explain why appending n items to this dynamic array is O(n) total (O(1) amortized per append) even though some appends copy the entire buffer. Reason about the doubling strategy and the geometric series of copy costs.",
+        "reference_python": "class DynamicArray:\n    def __init__(self):\n        self._data = [None]   # capacity 1\n        self._size = 0\n\n    def append(self, value):\n        if self._size == len(self._data):\n            bigger = [None] * (2 * len(self._data))   # double the capacity\n            for i in range(self._size):\n                bigger[i] = self._data[i]\n            self._data = bigger\n        self._data[self._size] = value\n        self._size += 1",
+        "tags": [
+          "complexity",
+          "amortized",
+          "dynamic-array"
+        ]
+      }
+    },
+    {
+      "id": "code-complexity-crazy",
+      "topic_id": "coding-complexity",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain the time complexity of fib_naive, why it is exponential (about O(phi^n)), and how fib_memo changes the time and space complexity.",
+        "reference_python": "def fib_naive(n):\n    if n < 2:\n        return n\n    return fib_naive(n - 1) + fib_naive(n - 2)\n\n\ndef fib_memo(n, cache=None):\n    if cache is None:\n        cache = {}\n    if n < 2:\n        return n\n    if n in cache:\n        return cache[n]\n    cache[n] = fib_memo(n - 1, cache) + fib_memo(n - 2, cache)\n    return cache[n]",
+        "tags": [
+          "complexity",
+          "recursion",
+          "memoization"
+        ]
+      }
+    },
+    {
+      "id": "code-stacks-easy",
+      "topic_id": "coding-stacks",
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Return True if the bracket string is balanced (every bracket is matched and properly nested). Complete the mismatch check.",
+        "hints": [
+          "Push opening brackets onto the stack",
+          "On a closing bracket, the popped opener must match it"
+        ],
+        "scaffold_python": "def is_valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        else:\n            if not stack:\n                return False\n            top = stack.pop()\n            pass  # BLANK: if top does not match pairs[ch], return False\n    return not stack",
+        "scaffold_cpp": "bool isValid(string s) {\n    unordered_map<char,char> match = {{')','('},{']','['},{'}','{'}};\n    vector<char> stk;\n    for (char ch : s) {\n        if (ch=='('||ch=='['||ch=='{') stk.push_back(ch);\n        else {\n            if (stk.empty()) return false;\n            char top = stk.back(); stk.pop_back();\n            // BLANK: if top does not match match[ch], return false\n        }\n    }\n    return stk.empty();\n}",
+        "reference_python": "def is_valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        else:\n            if not stack:\n                return False\n            top = stack.pop()\n            if top != pairs[ch]:\n                return False\n    return not stack",
+        "reference_cpp": "bool isValid(string s) {\n    unordered_map<char,char> match = {{')','('},{']','['},{'}','{'}};\n    vector<char> stk;\n    for (char ch : s) {\n        if (ch=='('||ch=='['||ch=='{') stk.push_back(ch);\n        else {\n            if (stk.empty()) return false;\n            char top = stk.back(); stk.pop_back();\n            if (top != match[ch]) return false;\n        }\n    }\n    return stk.empty();\n}",
+        "tests_python": "import unittest\nfrom solution import is_valid\n\nclass TestIsValid(unittest.TestCase):\n    def test_valid(self):\n        self.assertTrue(is_valid('()[]{}'))\n        self.assertTrue(is_valid('([{}])'))\n        self.assertTrue(is_valid(''))\n    def test_invalid(self):\n        self.assertFalse(is_valid('(]'))\n        self.assertFalse(is_valid('('))\n",
+        "tests_cpp": "void run_tests() {\n    assert(isValid(\"()[]{}\") == true);\n    assert(isValid(\"([{}])\") == true);\n    assert(isValid(\"(]\") == false);\n    assert(isValid(\"(\") == false);\n}",
+        "tags": [
+          "stack",
+          "parentheses"
+        ]
+      }
+    },
+    {
+      "id": "code-stacks-medium",
+      "topic_id": "coding-stacks",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Repeatedly remove adjacent equal characters using a stack; return the final string. Complete the cancel step.",
+        "hints": [
+          "If the top of the stack equals the current char, they cancel",
+          "Otherwise push the current char"
+        ],
+        "scaffold_python": "def remove_adjacent_duplicates(s):\n    stack = []\n    for ch in s:\n        if stack and stack[-1] == ch:\n            pass  # BLANK: cancel the pair\n        else:\n            stack.append(ch)\n    return ''.join(stack)",
+        "scaffold_cpp": "string removeAdjacentDuplicates(string s) {\n    string stk;\n    for (char ch : s) {\n        if (!stk.empty() && stk.back() == ch) {\n            // BLANK: cancel the pair\n        } else {\n            stk.push_back(ch);\n        }\n    }\n    return stk;\n}",
+        "reference_python": "def remove_adjacent_duplicates(s):\n    stack = []\n    for ch in s:\n        if stack and stack[-1] == ch:\n            stack.pop()\n        else:\n            stack.append(ch)\n    return ''.join(stack)",
+        "reference_cpp": "string removeAdjacentDuplicates(string s) {\n    string stk;\n    for (char ch : s) {\n        if (!stk.empty() && stk.back() == ch) {\n            stk.pop_back();\n        } else {\n            stk.push_back(ch);\n        }\n    }\n    return stk;\n}",
+        "tests_python": "import unittest\nfrom solution import remove_adjacent_duplicates\n\nclass TestRemoveAdj(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(remove_adjacent_duplicates('abbaca'), 'ca')\n    def test_more(self):\n        self.assertEqual(remove_adjacent_duplicates('azxxzy'), 'ay')\n",
+        "tests_cpp": "void run_tests() {\n    assert(removeAdjacentDuplicates(\"abbaca\") == \"ca\");\n    assert(removeAdjacentDuplicates(\"azxxzy\") == \"ay\");\n}",
+        "tags": [
+          "stack",
+          "string"
+        ]
+      }
+    },
+    {
+      "id": "code-stacks-hard",
+      "topic_id": "coding-stacks",
+      "type": "explain_code",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Explain how this monotonic stack computes, for each day, how many days until a warmer temperature - and why the whole scan runs in O(n).",
+        "reference_python": "def daily_temperatures(temps):\n    answer = [0] * len(temps)\n    stack = []  # indices of days awaiting a warmer day, temps decreasing\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            answer[j] = i - j\n        stack.append(i)\n    return answer",
+        "tags": [
+          "stack",
+          "monotonic"
+        ],
+        "reference_cpp": "vector<int> dailyTemperatures(vector<int>& temps) {\n    int n = temps.size();\n    vector<int> answer(n, 0);\n    vector<int> stk;  // indices, temperatures decreasing\n    for (int i = 0; i < n; i++) {\n        while (!stk.empty() && temps[stk.back()] < temps[i]) {\n            int j = stk.back(); stk.pop_back();\n            answer[j] = i - j;\n        }\n        stk.push_back(i);\n    }\n    return answer;\n}"
+      }
+    },
+    {
+      "id": "code-stacks-super",
+      "topic_id": "coding-stacks",
+      "type": "walkthrough",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Largest Rectangle in Histogram - follow the steps to compute the maximum rectangular area using a monotonic stack.",
+        "steps": [
+          "Maintain a stack of bar indices whose heights are increasing",
+          "Append a sentinel height of 0 at the end so the stack fully drains",
+          "When the current bar is shorter than the bar at the stack top, pop it and use the popped bar's height as the rectangle height",
+          "The width spans from the new stack top (exclusive) to the current index (exclusive); update the best area"
+        ],
+        "reference_python": "def largest_rectangle_area(heights):\n    stack = []  # indices with increasing heights\n    best = 0\n    for i, h in enumerate(heights + [0]):\n        while stack and heights[stack[-1]] >= h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1\n            width = i - left - 1\n            best = max(best, height * width)\n        stack.append(i)\n    return best",
+        "tags": [
+          "stack",
+          "monotonic",
+          "histogram"
+        ]
+      }
+    },
+    {
+      "id": "code-stacks-crazy",
+      "topic_id": "coding-stacks",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain how this queue built from two stacks achieves amortized O(1) enqueue and dequeue, and why a single dequeue can still cost O(n) in the worst case.",
+        "reference_python": "class MyQueue:\n    def __init__(self):\n        self._in = []   # newest elements on top\n        self._out = []  # oldest elements on top\n\n    def enqueue(self, x):\n        self._in.append(x)\n\n    def dequeue(self):\n        if not self._out:\n            while self._in:\n                self._out.append(self._in.pop())\n        return self._out.pop()",
+        "tags": [
+          "stack",
+          "queue",
+          "amortized",
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "code-fluency-easy",
+      "topic_id": "coding-fluency",
+      "type": "explain_code",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Explain what this function returns and the Python idioms it uses: str.lower().split(), dict.get with a default, and tuple keys in sorted for multi-criteria ordering.",
+        "reference_python": "def top_words(text, k):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    return [word for word, _ in ranked[:k]]",
+        "tags": [
+          "python",
+          "idioms",
+          "dict"
+        ]
+      }
+    },
+    {
+      "id": "code-fluency-medium",
+      "topic_id": "coding-fluency",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Group words that are anagrams of each other. Use a dictionary keyed by the sorted-letters signature. Complete the grouping line.",
+        "hints": [
+          "Two words are anagrams iff their sorted characters match",
+          "dict.setdefault(key, []).append(w) groups in one line"
+        ],
+        "scaffold_python": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        pass  # BLANK: append w to the list for this key\n    return [sorted(g) for g in sorted(groups.values(), key=lambda g: sorted(g)[0])]",
+        "scaffold_cpp": "#include <map>\nvector<vector<string>> groupAnagrams(vector<string>& words) {\n    map<string, vector<string>> groups;\n    for (auto& w : words) {\n        string key = w;\n        sort(key.begin(), key.end());\n        // BLANK: add w to groups[key]\n    }\n    vector<vector<string>> out;\n    for (auto& kv : groups) {\n        auto g = kv.second;\n        sort(g.begin(), g.end());\n        out.push_back(g);\n    }\n    return out;\n}",
+        "reference_python": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        key = ''.join(sorted(w))\n        groups.setdefault(key, []).append(w)\n    return [sorted(g) for g in sorted(groups.values(), key=lambda g: sorted(g)[0])]",
+        "reference_cpp": "#include <map>\nvector<vector<string>> groupAnagrams(vector<string>& words) {\n    map<string, vector<string>> groups;\n    for (auto& w : words) {\n        string key = w;\n        sort(key.begin(), key.end());\n        groups[key].push_back(w);\n    }\n    vector<vector<string>> out;\n    for (auto& kv : groups) {\n        auto g = kv.second;\n        sort(g.begin(), g.end());\n        out.push_back(g);\n    }\n    return out;\n}",
+        "tests_python": "import unittest\nfrom solution import group_anagrams\n\nclass TestGroupAnagrams(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(\n            group_anagrams(['eat','tea','tan','ate','nat','bat']),\n            [['ate','eat','tea'], ['bat'], ['nat','tan']])\n    def test_single(self):\n        self.assertEqual(group_anagrams(['abc']), [['abc']])\n",
+        "tests_cpp": "void run_tests() {\n    vector<string> w = {\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"};\n    auto r = groupAnagrams(w);\n    assert(r.size() == 3);\n}",
+        "tags": [
+          "python",
+          "dict",
+          "anagram"
+        ]
+      }
+    },
+    {
+      "id": "code-fluency-hard",
+      "topic_id": "coding-fluency",
+      "type": "fill_blank",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Sort words primarily by length (shortest first), breaking ties alphabetically. Complete the sort key so tuples compare correctly.",
+        "hints": [
+          "Return a tuple from the key function; tuples compare lexicographically",
+          "(len(w), w) sorts by length then by the word itself"
+        ],
+        "scaffold_python": "def sort_by_length_then_alpha(words):\n    def key(w):\n        pass  # BLANK: return a tuple (length, word) so ties break alphabetically\n    return sorted(words, key=key)",
+        "scaffold_cpp": "vector<string> sortByLengthThenAlpha(vector<string>& words) {\n    sort(words.begin(), words.end(), [](const string& a, const string& b) {\n        // BLANK: shorter length first, then lexicographic order\n        return false;\n    });\n    return words;\n}",
+        "reference_python": "def sort_by_length_then_alpha(words):\n    def key(w):\n        return (len(w), w)\n    return sorted(words, key=key)",
+        "reference_cpp": "vector<string> sortByLengthThenAlpha(vector<string>& words) {\n    sort(words.begin(), words.end(), [](const string& a, const string& b) {\n        if (a.size() != b.size()) return a.size() < b.size();\n        return a < b;\n    });\n    return words;\n}",
+        "tests_python": "import unittest\nfrom solution import sort_by_length_then_alpha\n\nclass TestSortByLen(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(\n            sort_by_length_then_alpha(['bb','a','ccc','ab','b']),\n            ['a','b','ab','bb','ccc'])\n",
+        "tests_cpp": "void run_tests() {\n    vector<string> w = {\"bb\",\"a\",\"ccc\",\"ab\",\"b\"};\n    auto r = sortByLengthThenAlpha(w);\n    vector<string> expected = {\"a\",\"b\",\"ab\",\"bb\",\"ccc\"};\n    assert(r == expected);\n}",
+        "tags": [
+          "python",
+          "sorting",
+          "comparator"
+        ]
+      }
+    },
+    {
+      "id": "code-fluency-super",
+      "topic_id": "coding-fluency",
+      "type": "explain_code",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Explain the bug in buggy_adders (late binding of the loop variable inside closures) and why fixed_adders works by binding i at definition time with a default argument.",
+        "reference_python": "def buggy_adders():\n    funcs = []\n    for i in range(3):\n        funcs.append(lambda x: x + i)   # i is captured by reference\n    return funcs   # every function ends up using i == 2\n\n\ndef fixed_adders():\n    funcs = []\n    for i in range(3):\n        funcs.append(lambda x, i=i: x + i)  # bind current i as a default\n    return funcs",
+        "tags": [
+          "python",
+          "closures",
+          "gotcha"
+        ]
+      }
+    },
+    {
+      "id": "code-fluency-crazy",
+      "topic_id": "coding-fluency",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain how this memoize decorator works (a closure over cache, *args as the key, functools.wraps preserving metadata) and its limitations (unhashable arguments, unbounded cache growth, keyword args).",
+        "reference_python": "import functools\n\n\ndef memoize(func):\n    cache = {}\n\n    @functools.wraps(func)\n    def wrapper(*args):\n        if args not in cache:\n            cache[args] = func(*args)\n        return cache[args]\n\n    return wrapper\n\n\n@memoize\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+        "tags": [
+          "python",
+          "decorators",
+          "memoization"
+        ]
+      }
+    },
+    {
+      "id": "code-linked-lists-easy",
+      "topic_id": "coding-linked-lists",
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Reverse a singly linked list in place and return the new head. Complete the pointer rewiring.",
+        "hints": [
+          "Save the next node before you overwrite the link",
+          "Reverse exactly one link per iteration"
+        ],
+        "scaffold_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef reverse_list(head):\n    prev = None\n    cur = head\n    while cur:\n        nxt = cur.next\n        pass  # BLANK: point cur.next back to prev\n        prev = cur\n        cur = nxt\n    return prev",
+        "scaffold_cpp": "struct ListNode { int val; ListNode* next; ListNode(int v) : val(v), next(nullptr) {} };\n\nListNode* reverseList(ListNode* head) {\n    ListNode* prev = nullptr;\n    ListNode* cur = head;\n    while (cur) {\n        ListNode* nxt = cur->next;\n        // BLANK: point cur->next back to prev\n        prev = cur;\n        cur = nxt;\n    }\n    return prev;\n}",
+        "reference_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef reverse_list(head):\n    prev = None\n    cur = head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev = cur\n        cur = nxt\n    return prev",
+        "reference_cpp": "struct ListNode { int val; ListNode* next; ListNode(int v) : val(v), next(nullptr) {} };\n\nListNode* reverseList(ListNode* head) {\n    ListNode* prev = nullptr;\n    ListNode* cur = head;\n    while (cur) {\n        ListNode* nxt = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = nxt;\n    }\n    return prev;\n}",
+        "tests_python": "import unittest\nfrom solution import ListNode, reverse_list\n\ndef build(vals):\n    dummy = ListNode()\n    t = dummy\n    for v in vals:\n        t.next = ListNode(v)\n        t = t.next\n    return dummy.next\n\ndef to_list(head):\n    out = []\n    while head:\n        out.append(head.val)\n        head = head.next\n    return out\n\nclass TestReverse(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(to_list(reverse_list(build([1,2,3,4]))), [4,3,2,1])\n    def test_empty(self):\n        self.assertEqual(to_list(reverse_list(build([]))), [])\n",
+        "tests_cpp": "void run_tests() {\n    ListNode* h = new ListNode(1);\n    h->next = new ListNode(2);\n    h->next->next = new ListNode(3);\n    ListNode* r = reverseList(h);\n    assert(r->val == 3 && r->next->val == 2 && r->next->next->val == 1);\n}",
+        "tags": [
+          "linked-list",
+          "pointers"
+        ]
+      }
+    },
+    {
+      "id": "code-linked-lists-medium",
+      "topic_id": "coding-linked-lists",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Merge two sorted linked lists into one sorted list and return its head. Complete the step that attaches the remaining nodes.",
+        "hints": [
+          "Use a dummy head to simplify edge cases",
+          "After one list is exhausted, the other is already sorted - attach it directly"
+        ],
+        "scaffold_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef merge_two_lists(a, b):\n    dummy = ListNode()\n    tail = dummy\n    while a and b:\n        if a.val <= b.val:\n            tail.next = a\n            a = a.next\n        else:\n            tail.next = b\n            b = b.next\n        tail = tail.next\n    pass  # BLANK: attach whatever remains of a or b\n    return dummy.next",
+        "scaffold_cpp": "struct ListNode { int val; ListNode* next; ListNode(int v) : val(v), next(nullptr) {} };\n\nListNode* mergeTwoLists(ListNode* a, ListNode* b) {\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    // BLANK: attach the remaining nodes\n    return dummy.next;\n}",
+        "reference_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef merge_two_lists(a, b):\n    dummy = ListNode()\n    tail = dummy\n    while a and b:\n        if a.val <= b.val:\n            tail.next = a\n            a = a.next\n        else:\n            tail.next = b\n            b = b.next\n        tail = tail.next\n    tail.next = a if a else b\n    return dummy.next",
+        "reference_cpp": "struct ListNode { int val; ListNode* next; ListNode(int v) : val(v), next(nullptr) {} };\n\nListNode* mergeTwoLists(ListNode* a, ListNode* b) {\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;\n    return dummy.next;\n}",
+        "tests_python": "import unittest\nfrom solution import ListNode, merge_two_lists\n\ndef build(vals):\n    dummy = ListNode()\n    t = dummy\n    for v in vals:\n        t.next = ListNode(v)\n        t = t.next\n    return dummy.next\n\ndef to_list(head):\n    out = []\n    while head:\n        out.append(head.val)\n        head = head.next\n    return out\n\nclass TestMerge(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(to_list(merge_two_lists(build([1,3,5]), build([2,4,6]))), [1,2,3,4,5,6])\n    def test_one_empty(self):\n        self.assertEqual(to_list(merge_two_lists(build([]), build([0]))), [0])\n",
+        "tests_cpp": "void run_tests() {\n    ListNode* a = new ListNode(1); a->next = new ListNode(3); a->next->next = new ListNode(5);\n    ListNode* b = new ListNode(2); b->next = new ListNode(4); b->next->next = new ListNode(6);\n    ListNode* r = mergeTwoLists(a, b);\n    int expected[] = {1,2,3,4,5,6};\n    for (int i = 0; i < 6; i++) { assert(r->val == expected[i]); r = r->next; }\n}",
+        "tags": [
+          "linked-list",
+          "merge"
+        ]
+      }
+    },
+    {
+      "id": "code-linked-lists-hard",
+      "topic_id": "coding-linked-lists",
+      "type": "explain_code",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Explain how this detects a cycle in a linked list using O(1) extra space, and how it then finds the node where the cycle begins.",
+        "reference_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef detect_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:                 # cycle detected\n            slow = head\n            while slow is not fast:      # walk to the entrance\n                slow = slow.next\n                fast = fast.next\n            return slow\n    return None",
+        "tags": [
+          "linked-list",
+          "floyd",
+          "cycle"
+        ]
+      }
+    },
+    {
+      "id": "code-linked-lists-super",
+      "topic_id": "coding-linked-lists",
+      "type": "walkthrough",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Remove the n-th node from the end of a singly linked list in a single pass. Follow the two-pointer steps.",
+        "steps": [
+          "Use a dummy node before the head so deleting the first node is uniform",
+          "Advance a 'lead' pointer n+1 steps ahead of a 'trail' pointer (both start at dummy)",
+          "Move both pointers together until lead reaches null; trail now sits just before the target",
+          "Splice out the target with trail.next = trail.next.next, then return dummy.next"
+        ],
+        "reference_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef remove_nth_from_end(head, n):\n    dummy = ListNode(0, head)\n    lead = trail = dummy\n    for _ in range(n + 1):\n        lead = lead.next\n    while lead:\n        lead = lead.next\n        trail = trail.next\n    trail.next = trail.next.next\n    return dummy.next",
+        "tags": [
+          "linked-list",
+          "two-pointers"
+        ]
+      }
+    },
+    {
+      "id": "code-linked-lists-crazy",
+      "topic_id": "coding-linked-lists",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain how this reverses the list in groups of k nodes (leaving a final remainder of fewer than k nodes untouched). Analyze its time complexity and note the O(n/k) recursion-stack space.",
+        "reference_python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\ndef reverse_k_group(head, k):\n    # 1) verify there are at least k nodes left\n    node = head\n    for _ in range(k):\n        if node is None:\n            return head\n        node = node.next\n    # 2) reverse the first k nodes\n    prev = None\n    cur = head\n    for _ in range(k):\n        nxt = cur.next\n        cur.next = prev\n        prev = cur\n        cur = nxt\n    # 3) head is now this group's tail; link it to the reversed rest\n    head.next = reverse_k_group(cur, k)\n    return prev",
+        "tags": [
+          "linked-list",
+          "recursion",
+          "reversal"
+        ]
+      }
+    },
+    {
+      "id": "code-heaps-easy",
+      "topic_id": "coding-heaps",
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Return the k smallest elements of nums in ascending order using a heap. Complete the pop loop.",
+        "hints": [
+          "heapq.heapify turns a list into a min-heap in O(n)",
+          "heappop returns the smallest remaining element"
+        ],
+        "scaffold_python": "import heapq\n\n\ndef k_smallest(nums, k):\n    heap = nums[:]\n    heapq.heapify(heap)\n    result = []\n    for _ in range(k):\n        pass  # BLANK: pop the smallest element and append it to result\n    return result",
+        "scaffold_cpp": "#include <queue>\n#include <functional>\nvector<int> kSmallest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq(nums.begin(), nums.end());\n    vector<int> result;\n    for (int i = 0; i < k; i++) {\n        // BLANK: take the smallest (top) then pop it\n    }\n    return result;\n}",
+        "reference_python": "import heapq\n\n\ndef k_smallest(nums, k):\n    heap = nums[:]\n    heapq.heapify(heap)\n    result = []\n    for _ in range(k):\n        result.append(heapq.heappop(heap))\n    return result",
+        "reference_cpp": "#include <queue>\n#include <functional>\nvector<int> kSmallest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq(nums.begin(), nums.end());\n    vector<int> result;\n    for (int i = 0; i < k; i++) {\n        result.push_back(pq.top());\n        pq.pop();\n    }\n    return result;\n}",
+        "tests_python": "import unittest\nfrom solution import k_smallest\n\nclass TestKSmallest(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(k_smallest([5,3,8,1,2], 3), [1,2,3])\n    def test_all(self):\n        self.assertEqual(k_smallest([1], 1), [1])\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {5,3,8,1,2};\n    auto r = kSmallest(a, 3);\n    vector<int> expected = {1,2,3};\n    assert(r == expected);\n}",
+        "tags": [
+          "heap",
+          "selection"
+        ]
+      }
+    },
+    {
+      "id": "code-heaps-medium",
+      "topic_id": "coding-heaps",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Return the k-th largest element using a min-heap of size k. Complete the eviction step.",
+        "hints": [
+          "Keep the heap at size k; its root is the smallest of the current top-k",
+          "When the heap exceeds k, pop the smallest"
+        ],
+        "scaffold_python": "import heapq\n\n\ndef kth_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            pass  # BLANK: evict the smallest so only the k largest remain\n    return heap[0]",
+        "scaffold_cpp": "#include <queue>\n#include <functional>\nint kthLargest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : nums) {\n        pq.push(x);\n        if ((int)pq.size() > k) {\n            // BLANK: evict the smallest\n        }\n    }\n    return pq.top();\n}",
+        "reference_python": "import heapq\n\n\ndef kth_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return heap[0]",
+        "reference_cpp": "#include <queue>\n#include <functional>\nint kthLargest(vector<int>& nums, int k) {\n    priority_queue<int, vector<int>, greater<int>> pq;\n    for (int x : nums) {\n        pq.push(x);\n        if ((int)pq.size() > k) {\n            pq.pop();\n        }\n    }\n    return pq.top();\n}",
+        "tests_python": "import unittest\nfrom solution import kth_largest\n\nclass TestKthLargest(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(kth_largest([3,2,1,5,6,4], 2), 5)\n    def test_dups(self):\n        self.assertEqual(kth_largest([3,2,3,1,2,4,5,5,6], 4), 4)\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {3,2,1,5,6,4};\n    assert(kthLargest(a, 2) == 5);\n    vector<int> b = {3,2,3,1,2,4,5,5,6};\n    assert(kthLargest(b, 4) == 4);\n}",
+        "tags": [
+          "heap",
+          "top-k"
+        ]
+      }
+    },
+    {
+      "id": "code-heaps-hard",
+      "topic_id": "coding-heaps",
+      "type": "explain_code",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Explain how this merges k sorted lists using a min-heap, why the (value, list-index, element-index) tuple is used, and why the total time is O(N log k) for N total elements.",
+        "reference_python": "import heapq\n\n\ndef merge_k_sorted(lists):\n    heap = []\n    for idx, lst in enumerate(lists):\n        if lst:\n            heapq.heappush(heap, (lst[0], idx, 0))  # (value, list index, position)\n    result = []\n    while heap:\n        val, i, j = heapq.heappop(heap)\n        result.append(val)\n        if j + 1 < len(lists[i]):\n            heapq.heappush(heap, (lists[i][j + 1], i, j + 1))\n    return result",
+        "tags": [
+          "heap",
+          "merge",
+          "k-way"
+        ]
+      }
+    },
+    {
+      "id": "code-heaps-super",
+      "topic_id": "coding-heaps",
+      "type": "walkthrough",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Top K Frequent Elements - follow the steps to return the k most frequent values using a heap.",
+        "steps": [
+          "Count occurrences of each value (a hash map / Counter)",
+          "Push each (count, value) into a min-heap, popping whenever the heap exceeds size k",
+          "The heap now holds exactly the k highest-frequency values",
+          "Read the values out of the heap (optionally sort by frequency for a stable order)"
+        ],
+        "reference_python": "import heapq\nfrom collections import Counter\n\n\ndef top_k_frequent(nums, k):\n    counts = Counter(nums)\n    heap = []\n    for value, freq in counts.items():\n        heapq.heappush(heap, (freq, value))\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return [value for freq, value in heap]",
+        "tags": [
+          "heap",
+          "counter",
+          "top-k"
+        ]
+      }
+    },
+    {
+      "id": "code-heaps-crazy",
+      "topic_id": "coding-heaps",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain how MedianFinder maintains a running median in O(log n) per insertion and O(1) per query using two heaps (a max-heap for the lower half, a min-heap for the upper half), including how the rebalancing keeps the two halves within one element of each other.",
+        "reference_python": "import heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []   # max-heap (store negatives) for the smaller half\n        self.high = []  # min-heap for the larger half\n\n    def add(self, num):\n        heapq.heappush(self.low, -num)\n        # move the largest of the low half into the high half\n        heapq.heappush(self.high, -heapq.heappop(self.low))\n        # rebalance so low holds the extra element on odd counts\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def median(self):\n        if len(self.low) > len(self.high):\n            return -self.low[0]\n        return (-self.low[0] + self.high[0]) / 2",
+        "tags": [
+          "heap",
+          "median",
+          "two-heaps",
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "code-binary-search-easy",
+      "topic_id": "coding-binary-search",
+      "type": "fill_blank",
+      "difficulty": "easy",
+      "content": {
+        "prompt": "Return the index of target in a sorted array, or -1 if absent. Complete the branch that narrows to the left half.",
+        "hints": [
+          "Use lo + (hi - lo) // 2 to avoid overflow",
+          "If nums[mid] > target, the answer is in the left half"
+        ],
+        "scaffold_python": "def binary_search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            lo = mid + 1\n        else:\n            pass  # BLANK: narrow the search to the left half\n    return -1",
+        "scaffold_cpp": "int binarySearch(vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size() - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        else if (nums[mid] < target) lo = mid + 1;\n        else {\n            // BLANK: narrow to the left half\n        }\n    }\n    return -1;\n}",
+        "reference_python": "def binary_search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+        "reference_cpp": "int binarySearch(vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size() - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        else if (nums[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}",
+        "tests_python": "import unittest\nfrom solution import binary_search\n\nclass TestBinarySearch(unittest.TestCase):\n    def test_found(self):\n        self.assertEqual(binary_search([1,2,3,4,5], 4), 3)\n    def test_missing(self):\n        self.assertEqual(binary_search([1,2,3,4,5], 6), -1)\n    def test_empty(self):\n        self.assertEqual(binary_search([], 1), -1)\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {1,2,3,4,5};\n    assert(binarySearch(a, 4) == 3);\n    assert(binarySearch(a, 6) == -1);\n}",
+        "tags": [
+          "binary-search"
+        ]
+      }
+    },
+    {
+      "id": "code-binary-search-medium",
+      "topic_id": "coding-binary-search",
+      "type": "fill_blank",
+      "difficulty": "medium",
+      "content": {
+        "prompt": "Return the index of the first (leftmost) occurrence of target in a sorted array with duplicates, or -1 if absent. Complete the branch that keeps mid as a candidate.",
+        "hints": [
+          "Search the half-open range [lo, hi)",
+          "When nums[mid] >= target, the answer is at mid or to its left"
+        ],
+        "scaffold_python": "def first_index(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            pass  # BLANK: target may be here or earlier - move hi to mid\n    return lo if lo < len(nums) and nums[lo] == target else -1",
+        "scaffold_cpp": "int firstIndex(vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size();\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] < target) lo = mid + 1;\n        else {\n            // BLANK: target may be here or earlier - move hi to mid\n        }\n    }\n    return (lo < (int)nums.size() && nums[lo] == target) ? lo : -1;\n}",
+        "reference_python": "def first_index(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo if lo < len(nums) and nums[lo] == target else -1",
+        "reference_cpp": "int firstIndex(vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size();\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] < target) lo = mid + 1;\n        else hi = mid;\n    }\n    return (lo < (int)nums.size() && nums[lo] == target) ? lo : -1;\n}",
+        "tests_python": "import unittest\nfrom solution import first_index\n\nclass TestFirstIndex(unittest.TestCase):\n    def test_dups(self):\n        self.assertEqual(first_index([1,2,2,2,3], 2), 1)\n    def test_missing(self):\n        self.assertEqual(first_index([1,2,3], 4), -1)\n    def test_all_same(self):\n        self.assertEqual(first_index([5,5,5], 5), 0)\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {1,2,2,2,3};\n    assert(firstIndex(a, 2) == 1);\n    assert(firstIndex(a, 4) == -1);\n    vector<int> b = {5,5,5};\n    assert(firstIndex(b, 5) == 0);\n}",
+        "tags": [
+          "binary-search",
+          "lower-bound"
+        ]
+      }
+    },
+    {
+      "id": "code-binary-search-hard",
+      "topic_id": "coding-binary-search",
+      "type": "explain_code",
+      "difficulty": "hard",
+      "content": {
+        "prompt": "Explain how this finds a target in a rotated sorted array (no duplicates) in O(log n), focusing on how it determines which half is sorted and whether the target lies within it.",
+        "reference_python": "def search_rotated(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:            # left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:                                # right half is sorted\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1",
+        "tags": [
+          "binary-search",
+          "rotated-array"
+        ],
+        "reference_cpp": "int searchRotated(vector<int>& nums, int target) {\n    int lo = 0, hi = (int)nums.size() - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[lo] <= nums[mid]) {\n            if (nums[lo] <= target && target < nums[mid]) hi = mid - 1;\n            else lo = mid + 1;\n        } else {\n            if (nums[mid] < target && target <= nums[hi]) lo = mid + 1;\n            else hi = mid - 1;\n        }\n    }\n    return -1;\n}"
+      }
+    },
+    {
+      "id": "code-binary-search-super",
+      "topic_id": "coding-binary-search",
+      "type": "walkthrough",
+      "difficulty": "super hard",
+      "content": {
+        "prompt": "Koko Eating Bananas - find the minimum eating speed to finish all piles within h hours. Follow the steps to binary search on the answer.",
+        "steps": [
+          "Note that feasibility is monotonic: if speed s finishes in time, any speed > s also does",
+          "Binary search the speed range [1, max(piles)]",
+          "For a candidate speed, hours needed = sum of ceil(pile / speed); it is feasible when hours <= h",
+          "Shrink toward smaller speeds while still feasible; return the smallest feasible speed"
+        ],
+        "reference_python": "import math\n\n\ndef min_eating_speed(piles, h):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        hours = sum(math.ceil(p / mid) for p in piles)\n        if hours <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+        "tags": [
+          "binary-search",
+          "parametric",
+          "greedy"
+        ]
+      }
+    },
+    {
+      "id": "code-binary-search-crazy",
+      "topic_id": "coding-binary-search",
+      "type": "explain_code",
+      "difficulty": "crazy hard",
+      "content": {
+        "prompt": "Explain how this finds the median of two sorted arrays in O(log(min(m, n))) by binary searching a partition of the smaller array so that everything left of the combined cut is <= everything right.",
+        "reference_python": "def find_median_sorted_arrays(a, b):\n    if len(a) > len(b):\n        a, b = b, a\n    m, n = len(a), len(b)\n    half = (m + n + 1) // 2\n    lo, hi = 0, m\n    while lo <= hi:\n        i = (lo + hi) // 2           # cut position in a\n        j = half - i                  # matching cut in b\n        a_left = a[i - 1] if i > 0 else float('-inf')\n        a_right = a[i] if i < m else float('inf')\n        b_left = b[j - 1] if j > 0 else float('-inf')\n        b_right = b[j] if j < n else float('inf')\n        if a_left <= b_right and b_left <= a_right:\n            if (m + n) % 2:\n                return float(max(a_left, b_left))\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2\n        elif a_left > b_right:\n            hi = i - 1\n        else:\n            lo = i + 1\n    return 0.0",
+        "tags": [
+          "binary-search",
+          "median",
+          "partition"
+        ]
       }
     }
   ]

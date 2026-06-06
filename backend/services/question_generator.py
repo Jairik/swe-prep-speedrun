@@ -24,15 +24,29 @@ def extract_json_array(text: str) -> list[dict[str, Any]]:
     raise ValueError("Agent response did not contain a JSON array")
 
 
-def save_generated_items(topic_id: str, questions: list[dict[str, Any]]) -> list[str]:
+GENERATED_DIFFICULTIES = {"easy", "medium", "hard", "super hard", "crazy hard"}
+
+
+def save_generated_items(
+    topic_id: str,
+    questions: list[dict[str, Any]],
+    default_difficulty: str = "medium",
+) -> list[str]:
     """Insert generated questions into the items table."""
     created_ids: list[str] = []
     ts = int(time.time())
+    fallback_difficulty = (
+        default_difficulty
+        if default_difficulty in GENERATED_DIFFICULTIES
+        else "medium"
+    )
 
     for i, q in enumerate(questions):
         item_id = f"{topic_id}-gen-{ts}-{i}"
         item_type = q.get("type", "mcq")
-        difficulty = q.get("difficulty", "foundations")
+        difficulty = q.get("difficulty", fallback_difficulty)
+        if difficulty not in GENERATED_DIFFICULTIES:
+            difficulty = fallback_difficulty
         content = q.get("content", q)
 
         # Normalize conceptual content shape

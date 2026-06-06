@@ -5,7 +5,6 @@ import type { DashboardData } from "../api/client";
 import { GlassCard } from "../components/GlassCard";
 import { ProgressRing } from "../components/ProgressRing";
 import { ActivityHeatmap } from "../components/ActivityHeatmap";
-import { PathwayBar } from "../components/PathwayBar";
 import { TagChip } from "../components/TagChip";
 import { CliToolChecker } from "../components/CliToolChecker";
 
@@ -75,14 +74,9 @@ export function Dashboard() {
         </GlassCard>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <PathwayBar currentWeek={2} />
-        </div>
-        <GlassCard>
-          <ActivityHeatmap activity={data?.activity ?? []} />
-        </GlassCard>
-      </div>
+      <GlassCard>
+        <ActivityHeatmap activity={data?.activity ?? []} />
+      </GlassCard>
 
       {/* Weak spots */}
       {data && data.weak_spots.length > 0 && (

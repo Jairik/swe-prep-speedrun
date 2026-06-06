@@ -3,6 +3,11 @@ import { fetchSettings, updateSettings } from "../api/client";
 import { CliToolChecker } from "../components/CliToolChecker";
 import { GlassCard } from "../components/GlassCard";
 import { PrimaryButton } from "../components/PrimaryButton";
+import {
+  BACKGROUND_EFFECTS,
+  BACKGROUND_SETTING_EVENT,
+  DEFAULT_BACKGROUND_EFFECT,
+} from "../backgroundEffects";
 
 /** Settings page for agent and language preferences */
 export function Settings() {
@@ -15,6 +20,11 @@ export function Settings() {
 
   async function handleSave() {
     await updateSettings(settings);
+    window.dispatchEvent(
+      new CustomEvent(BACKGROUND_SETTING_EVENT, {
+        detail: settings.background_effect || DEFAULT_BACKGROUND_EFFECT,
+      })
+    );
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -34,7 +44,7 @@ export function Settings() {
           onChange={(e) =>
             setSettings({ ...settings, preferred_agent: e.target.value })
           }
-          className="w-full mt-2 p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)]"
+          className="mt-2 w-full min-w-48 max-w-sm p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)] sm:w-1/2"
         >
           <option value="auto">Auto-detect</option>
           <option value="codex">Codex CLI</option>
@@ -52,10 +62,29 @@ export function Settings() {
           onChange={(e) =>
             setSettings({ ...settings, default_language: e.target.value })
           }
-          className="w-full mt-2 p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)]"
+          className="mt-2 w-full min-w-48 max-w-sm p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)] sm:w-1/2"
         >
           <option value="python">Python</option>
           <option value="cpp">C++</option>
+        </select>
+      </GlassCard>
+
+      <GlassCard>
+        <label className="text-label-caps text-[var(--color-on-surface-variant)]">
+          Animated Background
+        </label>
+        <select
+          value={settings.background_effect || DEFAULT_BACKGROUND_EFFECT}
+          onChange={(e) =>
+            setSettings({ ...settings, background_effect: e.target.value })
+          }
+          className="mt-2 w-full min-w-48 max-w-sm p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)] sm:w-1/2"
+        >
+          {BACKGROUND_EFFECTS.map((effect) => (
+            <option key={effect.value} value={effect.value}>
+              {effect.label}
+            </option>
+          ))}
         </select>
       </GlassCard>
 

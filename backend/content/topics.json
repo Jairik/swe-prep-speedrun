@@ -16,6 +16,7 @@
     {"id": "union-find", "track": "conceptual", "name": "Union-Find", "priority": "nice-to-have", "sort_order": 14},
     {"id": "trie", "track": "conceptual", "name": "Trie", "priority": "nice-to-have", "sort_order": 15},
     {"id": "bit-tricks", "track": "conceptual", "name": "Bit Tricks", "priority": "nice-to-have", "sort_order": 16},
+    {"id": "advanced-system-design", "track": "conceptual", "name": "Advanced System Design", "priority": "nice-to-have", "sort_order": 17},
 
     {"id": "coding-complexity", "track": "coding", "name": "Complexity Analysis", "priority": "must-have", "sort_order": 1},
     {"id": "coding-arrays", "track": "coding", "name": "Arrays and Strings", "priority": "must-have", "sort_order": 2},

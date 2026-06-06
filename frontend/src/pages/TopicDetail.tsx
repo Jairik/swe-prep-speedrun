@@ -6,10 +6,22 @@ import {
   fetchAgentHealth,
   generateLessonQuestions,
 } from "../api/client";
-import type { Item } from "../api/client";
+import type { Item, QuestionDifficulty } from "../api/client";
 import { GlassCard } from "../components/GlassCard";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { TagChip } from "../components/TagChip";
+import {
+  formatDifficultyChipLabel,
+  formatDifficultyValue,
+} from "../utils/difficulty";
+
+const QUESTION_DIFFICULTIES: QuestionDifficulty[] = [
+  "easy",
+  "medium",
+  "hard",
+  "super hard",
+  "crazy hard",
+];
 
 /** List items within a topic with agent-powered question generation */
 export function TopicDetail() {
@@ -17,6 +29,8 @@ export function TopicDetail() {
   const navigate = useNavigate();
   const [items, setItems] = useState<Item[]>([]);
   const [questionCount, setQuestionCount] = useState(3);
+  const [questionDifficulty, setQuestionDifficulty] =
+    useState<QuestionDifficulty>("medium");
   const [generating, setGenerating] = useState(false);
   const [genMessage, setGenMessage] = useState<string | null>(null);
   const [agentReady, setAgentReady] = useState(false);
@@ -30,7 +44,9 @@ export function TopicDetail() {
   }
 
   useEffect(() => {
-    loadItems();
+    if (topicId) {
+      fetchTopicItems(topicId).then(setItems);
+    }
     fetchAgentHealth().then((h) => setAgentReady(h.any_available));
     fetchSettings().then((s) => {
       if (s.preferred_agent) setPreferredAgent(s.preferred_agent);
@@ -45,10 +61,11 @@ export function TopicDetail() {
       const result = await generateLessonQuestions(
         topicId,
         questionCount,
-        preferredAgent
+        preferredAgent,
+        questionDifficulty
       );
       setGenMessage(
-        `Added ${result.created} question(s) via ${result.agent}.`
+        `Added ${result.created} ${questionDifficulty} question(s) via ${result.agent}.`
       );
       await loadItems();
     } catch (err) {
@@ -91,6 +108,24 @@ export function TopicDetail() {
               className="block mt-1 w-24 p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)]"
             />
           </div>
+          <div>
+            <label className="text-xs text-[var(--color-on-surface-variant)]">
+              Difficulty
+            </label>
+            <select
+              value={questionDifficulty}
+              onChange={(e) =>
+                setQuestionDifficulty(e.target.value as QuestionDifficulty)
+              }
+              className="block mt-1 min-w-40 p-3 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)]"
+            >
+              {QUESTION_DIFFICULTIES.map((difficulty) => (
+                <option key={difficulty} value={difficulty}>
+                  {formatDifficultyValue(difficulty)}
+                </option>
+              ))}
+            </select>
+          </div>
           <PrimaryButton
             variant="secondary"
             onClick={handleGenerate}
@@ -128,21 +163,21 @@ export function TopicDetail() {
               onClick={() =>
                 navigate(`/session/${track}/${topicId}/${item.id}`)
               }
-              className="flex items-center justify-between"
+              className="lesson-card flex items-center justify-between gap-4"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="text-title-lg">
                   {(item.content.prompt as string) ||
                     (item.content.question as string) ||
                     item.id}
                 </p>
-                <div className="flex gap-2 mt-2">
+                <div className="flex flex-wrap gap-2 mt-2">
                   <TagChip label={item.type} />
-                  <TagChip label={item.difficulty} />
+                  <TagChip label={formatDifficultyChipLabel(item.difficulty)} />
                   {done && <TagChip label="Completed" variant="success" />}
                 </div>
               </div>
-              <span className="text-2xl text-[var(--color-on-surface-variant)]">
+              <span className="lesson-arrow text-2xl" aria-hidden="true">
                 →
               </span>
             </GlassCard>

@@ -22,3 +22,10 @@ bun.lockb
 # Env
 .env
 .env.local
+
+# AI / Agents
+.agents/
+.claude/
+.codex/
+.cursor/
+.fallow/

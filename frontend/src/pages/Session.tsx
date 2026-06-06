@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import {
@@ -9,12 +9,27 @@ import {
   streamAgent,
   fetchSettings,
 } from "../api/client";
-import type { Item } from "../api/client";
+import type { AgentResponse, Item } from "../api/client";
 import { GlassCard } from "../components/GlassCard";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { Flashcard } from "../components/Flashcard";
 import { AgentStatusBar } from "../components/AgentStatusBar";
 import { TagChip } from "../components/TagChip";
+import { formatDifficultyChipLabel } from "../utils/difficulty";
+
+type SubmissionResult = {
+  correct: boolean;
+  score: number;
+  feedback: string;
+  answer: string;
+};
+
+function normalizeAnswer(value: unknown) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
 
 /** Practice session for conceptual or coding items */
 export function Session() {
@@ -29,14 +44,28 @@ export function Session() {
   const [language, setLanguage] = useState("python");
   const [code, setCode] = useState("");
   const [testResult, setTestResult] = useState<string | null>(null);
-  const [agentText, setAgentText] = useState("");
+  const [agentResponse, setAgentResponse] = useState<AgentResponse | null>(null);
   const [agentStreaming, setAgentStreaming] = useState(false);
+  const [lastAgentAction, setLastAgentAction] = useState<string | null>(null);
   const [preferredAgent, setPreferredAgent] = useState("auto");
   const [currentStep, setCurrentStep] = useState(0);
+  const [submission, setSubmission] = useState<SubmissionResult | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const cancelAgentRef = useRef<(() => void) | null>(null);
+  const agentRunIdRef = useRef(0);
 
   useEffect(() => {
     if (itemId) {
+      cancelAgentRef.current?.();
+      agentRunIdRef.current += 1;
       fetchItem(itemId).then((data) => {
+        setAnswer("");
+        setFeedback(null);
+        setSubmission(null);
+        setTestResult(null);
+        setAgentResponse(null);
+        setLastAgentAction(null);
+        setAgentStreaming(false);
         setItem(data);
         const lang = data.content.scaffold_python ? "python" : "python";
         setLanguage(lang);
@@ -53,6 +82,10 @@ export function Session() {
     }
   }, [itemId]);
 
+  useEffect(() => {
+    return () => cancelAgentRef.current?.();
+  }, []);
+
   if (!item) {
     return <p className="text-[var(--color-on-surface-variant)]">Loading...</p>;
   }
@@ -60,11 +93,78 @@ export function Session() {
   const content = item.content;
   const isConceptual = track === "conceptual";
   const format = content.format as string | undefined;
+  const correctAnswer = normalizeAnswer(content.answer);
+
+  function isSubmittedChoice(choice: string) {
+    return submission
+      ? normalizeAnswer(submission.answer) === normalizeAnswer(choice)
+      : answer === choice;
+  }
+
+  function isCorrectChoice(choice: string) {
+    return normalizeAnswer(choice) === correctAnswer;
+  }
+
+  function answerButtonClass(choice: string) {
+    const base =
+      "w-full text-left p-4 rounded-xl border transition-all disabled:cursor-default";
+
+    if (submission) {
+      if (isCorrectChoice(choice)) {
+        return `${base} border-[var(--color-tertiary)] bg-[rgba(144,192,56,0.18)] text-[var(--color-on-surface)] shadow-[0_0_24px_rgba(170,221,81,0.32)]`;
+      }
+
+      if (isSubmittedChoice(choice) && !submission.correct) {
+        return `${base} border-[var(--color-error)] bg-[rgba(147,0,10,0.28)] text-[var(--color-on-surface)] shadow-[0_0_24px_rgba(255,180,171,0.22)]`;
+      }
+
+      return `${base} border-[var(--color-outline-variant)] text-[var(--color-on-surface-variant)] opacity-55`;
+    }
+
+    return `${base} ${
+      answer === choice
+        ? "border-[var(--color-primary)] glow-primary bg-[var(--color-surface-container-high)]"
+        : "border-[var(--color-outline-variant)] hover:border-[var(--color-primary)]"
+    }`;
+  }
+
+  function freeformAnswerClass() {
+    const base =
+      "w-full mt-2 p-4 rounded-xl bg-[var(--color-surface-container-lowest)] border text-[var(--color-on-surface)] outline-none transition-all disabled:cursor-default";
+
+    if (!submission) {
+      return `${base} border-[var(--color-outline-variant)] focus:border-[var(--color-primary)] focus:glow-primary`;
+    }
+
+    return submission.correct
+      ? `${base} border-[var(--color-tertiary)] shadow-[0_0_24px_rgba(170,221,81,0.24)]`
+      : `${base} border-[var(--color-error)] shadow-[0_0_24px_rgba(255,180,171,0.18)]`;
+  }
 
   async function handleSubmit() {
-    if (!itemId) return;
-    const result = await submitAnswer(itemId, answer);
-    setFeedback(result.feedback);
+    if (!itemId || !answer.trim() || isSubmitting || submission) return;
+
+    setIsSubmitting(true);
+    const submittedAnswer = answer;
+    try {
+      const result = await submitAnswer(itemId, submittedAnswer);
+      setSubmission({ ...result, answer: submittedAnswer });
+      setFeedback(result.feedback || "Marked complete.");
+      setItem((current) =>
+        current
+          ? {
+              ...current,
+              completion: {
+                status: "completed",
+                score: result.score,
+                attempts: (current.completion?.attempts ?? 0) + 1,
+              },
+            }
+          : current
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   async function handleRunCode() {
@@ -77,21 +177,41 @@ export function Session() {
     );
   }
 
-  function handleAgent(action: string) {
+  function handleAgent(action: string, regenerate = false) {
     if (!itemId) return;
-    setAgentText("");
+    cancelAgentRef.current?.();
+    const runId = agentRunIdRef.current + 1;
+    agentRunIdRef.current = runId;
+    setAgentResponse(null);
     setAgentStreaming(true);
-    streamAgent(
+    setLastAgentAction(action);
+    cancelAgentRef.current = streamAgent(
       action,
       {
         item_id: itemId,
         user_answer: answer,
         user_code: code,
         preferred_agent: preferredAgent,
+        regenerate,
       },
-      (chunk) => setAgentText((t) => t + chunk),
-      () => setAgentStreaming(false)
+      (response) => {
+        if (runId === agentRunIdRef.current) {
+          setAgentResponse(response);
+        }
+      },
+      () => {
+        if (runId === agentRunIdRef.current) {
+          setAgentStreaming(false);
+          cancelAgentRef.current = null;
+        }
+      }
     );
+  }
+
+  function handleRegenerate() {
+    if (lastAgentAction) {
+      handleAgent(lastAgentAction, true);
+    }
   }
 
   async function handleMarkComplete() {
@@ -115,7 +235,7 @@ export function Session() {
       <div className="space-y-6 max-w-3xl mx-auto">
         <div className="flex gap-2">
           <TagChip label={format || item.type} />
-          <TagChip label={item.difficulty} />
+          <TagChip label={formatDifficultyChipLabel(item.difficulty)} />
         </div>
 
         {format === "mcq" ? (
@@ -126,11 +246,9 @@ export function Session() {
                 <button
                   key={i}
                   onClick={() => setAnswer(opt)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all ${
-                    answer === opt
-                      ? "border-[var(--color-primary)] glow-primary bg-[var(--color-surface-container-high)]"
-                      : "border-[var(--color-outline-variant)] hover:border-[var(--color-primary)]"
-                  }`}
+                  disabled={Boolean(submission) || isSubmitting}
+                  aria-pressed={isSubmittedChoice(opt)}
+                  className={answerButtonClass(opt)}
                 >
                   <span className="text-[var(--color-on-surface-variant)] mr-3">
                     {String.fromCharCode(65 + i)}.
@@ -143,16 +261,17 @@ export function Session() {
         ) : format === "tf" ? (
           <GlassCard>
             <h2 className="text-headline-md mb-6">{content.question as string}</h2>
-            <div className="flex gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row">
               {["true", "false"].map((v) => (
-                <PrimaryButton
+                <button
                   key={v}
-                  variant={answer === v ? "primary" : "ghost"}
                   onClick={() => setAnswer(v)}
-                  className="flex-1 capitalize"
+                  disabled={Boolean(submission) || isSubmitting}
+                  aria-pressed={isSubmittedChoice(v)}
+                  className={`${answerButtonClass(v)} flex-1 capitalize`}
                 >
                   {v}
-                </PrimaryButton>
+                </button>
               ))}
             </div>
           </GlassCard>
@@ -170,7 +289,8 @@ export function Session() {
               <input
                 value={answer}
                 onChange={(e) => setAnswer(e.target.value)}
-                className="w-full mt-2 p-4 rounded-xl bg-[var(--color-surface-container-lowest)] border border-[var(--color-outline-variant)] text-[var(--color-on-surface)] focus:border-[var(--color-primary)] focus:glow-primary outline-none"
+                disabled={Boolean(submission) || isSubmitting}
+                className={freeformAnswerClass()}
                 placeholder="Type your answer..."
               />
             </GlassCard>
@@ -183,23 +303,19 @@ export function Session() {
           </GlassCard>
         )}
 
-        <div className="flex flex-wrap gap-3">
-          <PrimaryButton onClick={handleSubmit}>Submit</PrimaryButton>
-          <PrimaryButton variant="secondary" onClick={() => handleAgent("explain")}>
-            Explain
-          </PrimaryButton>
-          <PrimaryButton variant="secondary" onClick={() => handleAgent("generate")}>
-            Harder Variant
-          </PrimaryButton>
-          <PrimaryButton variant="tertiary" onClick={handleMarkComplete}>
-            Mark Complete
-          </PrimaryButton>
-        </div>
-
-        <AgentStatusBar
-          agent={preferredAgent}
-          streaming={agentStreaming}
-          text={agentText}
+        <SessionActionPanel
+          isConceptual={true}
+          isSubmitting={isSubmitting}
+          submission={submission}
+          answer={answer}
+          handleSubmit={handleSubmit}
+          handleAgent={handleAgent}
+          handleMarkComplete={handleMarkComplete}
+          preferredAgent={preferredAgent}
+          agentStreaming={agentStreaming}
+          agentResponse={agentResponse}
+          lastAgentAction={lastAgentAction}
+          handleRegenerate={handleRegenerate}
         />
       </div>
     );
@@ -214,7 +330,7 @@ export function Session() {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2 items-center">
         <TagChip label={item.type} />
-        <TagChip label={item.difficulty} />
+        <TagChip label={formatDifficultyChipLabel(item.difficulty)} />
         <div className="ml-auto flex gap-2">
           <PrimaryButton
             variant={language === "python" ? "primary" : "ghost"}
@@ -305,19 +421,87 @@ export function Session() {
         </GlassCard>
       )}
 
+      <SessionActionPanel
+        isConceptual={false}
+        isExplain={isExplain}
+        handleRunCode={handleRunCode}
+        handleAgent={handleAgent}
+        handleMarkComplete={handleMarkComplete}
+        preferredAgent={preferredAgent}
+        agentStreaming={agentStreaming}
+        agentResponse={agentResponse}
+        lastAgentAction={lastAgentAction}
+        handleRegenerate={handleRegenerate}
+      />
+    </div>
+  );
+}
+
+function SessionActionPanel({
+  isConceptual,
+  isSubmitting,
+  submission,
+  answer,
+  isExplain,
+  handleSubmit,
+  handleRunCode,
+  handleAgent,
+  handleMarkComplete,
+  preferredAgent,
+  agentStreaming,
+  agentResponse,
+  lastAgentAction,
+  handleRegenerate,
+}: {
+  isConceptual: boolean;
+  isSubmitting?: boolean;
+  submission?: any;
+  answer?: string;
+  isExplain?: boolean;
+  handleSubmit?: () => void;
+  handleRunCode?: () => void;
+  handleAgent: (action: string) => void;
+  handleMarkComplete: () => void;
+  preferredAgent: string;
+  agentStreaming: boolean;
+  agentResponse: any;
+  lastAgentAction: string | null;
+  handleRegenerate: () => void;
+}) {
+  return (
+    <>
       <div className="flex flex-wrap gap-3">
-        {!isExplain && (
-          <PrimaryButton onClick={handleRunCode}>Run Tests</PrimaryButton>
+        {isConceptual ? (
+          <>
+            <PrimaryButton
+              onClick={handleSubmit}
+              disabled={!answer?.trim() || Boolean(submission) || isSubmitting}
+            >
+              {isSubmitting ? "Submitting..." : submission ? "Complete" : "Submit"}
+            </PrimaryButton>
+            <PrimaryButton variant="secondary" onClick={() => handleAgent("explain")}>
+              Explain
+            </PrimaryButton>
+            <PrimaryButton variant="secondary" onClick={() => handleAgent("generate")}>
+              Harder Variant
+            </PrimaryButton>
+          </>
+        ) : (
+          <>
+            {!isExplain && (
+              <PrimaryButton onClick={handleRunCode}>Run Tests</PrimaryButton>
+            )}
+            <PrimaryButton variant="secondary" onClick={() => handleAgent("explain")}>
+              Explain This Code
+            </PrimaryButton>
+            <PrimaryButton variant="secondary" onClick={() => handleAgent("grade")}>
+              Grade My Solution
+            </PrimaryButton>
+            <PrimaryButton variant="secondary" onClick={() => handleAgent("generate")}>
+              Generate Similar
+            </PrimaryButton>
+          </>
         )}
-        <PrimaryButton variant="secondary" onClick={() => handleAgent("explain")}>
-          Explain This Code
-        </PrimaryButton>
-        <PrimaryButton variant="secondary" onClick={() => handleAgent("grade")}>
-          Grade My Solution
-        </PrimaryButton>
-        <PrimaryButton variant="secondary" onClick={() => handleAgent("generate")}>
-          Generate Similar
-        </PrimaryButton>
         <PrimaryButton variant="tertiary" onClick={handleMarkComplete}>
           Mark Complete
         </PrimaryButton>
@@ -326,8 +510,10 @@ export function Session() {
       <AgentStatusBar
         agent={preferredAgent}
         streaming={agentStreaming}
-        text={agentText}
+        response={agentResponse}
+        canRegenerate={Boolean(lastAgentAction)}
+        onRegenerate={handleRegenerate}
       />
-    </div>
+    </>
   );
 }

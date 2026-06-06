@@ -16,7 +16,10 @@
         ],
         "answer": "It reduces repeated searches by trading space for O(1) lookup, dropping time from O(n²) to O(n)",
         "explanation": "Hash maps let you check complements in constant time instead of scanning the whole array for each element.",
-        "tags": ["hash-map", "lookup"]
+        "tags": [
+          "hash-map",
+          "lookup"
+        ]
       }
     },
     {
@@ -35,7 +38,9 @@
         ],
         "answer": "When the problem involves a contiguous subarray/substring and you can maintain an invariant while expanding or shrinking boundaries",
         "explanation": "Sliding window applies when the answer lives in a contiguous range and window boundaries can move based on a maintained invariant.",
-        "tags": ["sliding-window"]
+        "tags": [
+          "sliding-window"
+        ]
       }
     },
     {
@@ -54,7 +59,10 @@
         ],
         "answer": "BFS explores by layers (shortest unweighted paths); DFS is natural for exhaustive traversal and recursion",
         "explanation": "BFS uses a queue for level-order exploration; DFS uses a stack/recursion for depth-first exploration.",
-        "tags": ["bfs", "dfs"]
+        "tags": [
+          "bfs",
+          "dfs"
+        ]
       }
     },
     {
@@ -67,7 +75,10 @@
         "question": "JavaScript's default Array.sort() compares numbers correctly without a comparator.",
         "answer": "false",
         "explanation": "Default sort() compares strings and mutates in place; numeric sorts need a comparator like (a, b) => a - b.",
-        "tags": ["javascript", "sort"]
+        "tags": [
+          "javascript",
+          "sort"
+        ]
       }
     },
     {
@@ -80,7 +91,10 @@
         "question": "collections.deque is preferred over a Python list for BFS queues because it supports fast appends and pops on both ends.",
         "answer": "true",
         "explanation": "list.pop(0) is O(n); deque.popleft() is O(1).",
-        "tags": ["python", "deque"]
+        "tags": [
+          "python",
+          "deque"
+        ]
       }
     },
     {
@@ -92,9 +106,16 @@
         "format": "fill_blank",
         "question": "Memoization caches previously computed results to avoid recomputation in recursive problems with overlapping ____.",
         "answer": "subproblems",
-        "acceptable_answers": ["subproblems", "sub-problems", "overlapping subproblems"],
+        "acceptable_answers": [
+          "subproblems",
+          "sub-problems",
+          "overlapping subproblems"
+        ],
         "explanation": "DP and memoization both exploit overlapping substructure.",
-        "tags": ["dp", "memoization"]
+        "tags": [
+          "dp",
+          "memoization"
+        ]
       }
     },
     {
@@ -113,7 +134,10 @@
         ],
         "answer": "Start from access patterns and data relationships: relational for structured queries; NoSQL for flexible schema",
         "explanation": "Junior system design starts with how data is read/written, not buzzwords.",
-        "tags": ["system-design", "databases"]
+        "tags": [
+          "system-design",
+          "databases"
+        ]
       }
     },
     {
@@ -125,9 +149,15 @@
         "format": "fill_blank",
         "question": "A load balancer accepts incoming traffic, routes requests to healthy targets, and helps maintain ____ across zones.",
         "answer": "availability",
-        "acceptable_answers": ["availability", "high availability"],
+        "acceptable_answers": [
+          "availability",
+          "high availability"
+        ],
         "explanation": "Load balancers distribute traffic and skip unhealthy instances.",
-        "tags": ["system-design", "load-balancer"]
+        "tags": [
+          "system-design",
+          "load-balancer"
+        ]
       }
     },
     {
@@ -146,7 +176,10 @@
         ],
         "answer": "Read cache first; on miss, fetch from DB, populate cache, return result",
         "explanation": "Cache-aside is the most common read pattern: application manages cache population.",
-        "tags": ["system-design", "caching"]
+        "tags": [
+          "system-design",
+          "caching"
+        ]
       }
     },
     {
@@ -159,7 +192,9 @@
         "question": "Communication skills are part of technical interviews because candidates solve problems while explaining reasoning.",
         "answer": "true",
         "explanation": "Live interviews evaluate think-aloud and collaboration, not just final code.",
-        "tags": ["communication"]
+        "tags": [
+          "communication"
+        ]
       }
     },
     {
@@ -178,7 +213,10 @@
         ],
         "answer": "State current complexity, identify bottleneck, propose better structure/invariant, explain space/time tradeoff",
         "explanation": "Interviewers want structured reasoning about complexity improvements.",
-        "tags": ["complexity", "optimization"]
+        "tags": [
+          "complexity",
+          "optimization"
+        ]
       }
     },
     {
@@ -197,7 +235,1074 @@
         ],
         "answer": "Narrate what you know, test a smaller case, restate the invariant, propose the safest next step",
         "explanation": "Communication and methodical debugging signal seniority even when stuck.",
-        "tags": ["communication", "interview-strategy"]
+        "tags": [
+          "communication",
+          "interview-strategy"
+        ]
+      }
+    },
+    {
+      "id": "concept-arrays-strings-easy",
+      "topic_id": "arrays-strings",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What is the time complexity of reading the element at a known index i in a contiguous, fixed-width array?",
+        "options": [
+          "O(n), because you must scan from the start",
+          "O(1), because the address is computed directly as base + i * element_size",
+          "O(log n), because arrays are stored as balanced trees",
+          "O(n log n)"
+        ],
+        "answer": "O(1), because the address is computed directly as base + i * element_size",
+        "explanation": "Arrays store elements contiguously, so indexing is a constant-time address calculation.",
+        "tags": [
+          "array",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-arrays-strings-medium",
+      "topic_id": "arrays-strings",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Appending n elements one at a time to a dynamic array (e.g. a Python list) costs O(n) total time amortized, even though an occasional append triggers an O(n) resize.",
+        "answer": "true",
+        "explanation": "Capacity doubling makes the total cost of n appends O(n), so each append is O(1) amortized despite rare resizes.",
+        "tags": [
+          "array",
+          "amortized"
+        ]
+      }
+    },
+    {
+      "id": "concept-arrays-strings-hard",
+      "topic_id": "arrays-strings",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "You must answer many range-sum queries sum(i..j) on a static array. Which preprocessing makes each query O(1)?",
+        "options": [
+          "Sort the array once, then binary search each query",
+          "Build a prefix-sum array P where P[k] = sum of the first k elements; answer with P[j+1] - P[i]",
+          "Use a hash map from index to value",
+          "Recompute the sum on each query with a loop"
+        ],
+        "answer": "Build a prefix-sum array P where P[k] = sum of the first k elements; answer with P[j+1] - P[i]",
+        "explanation": "A prefix-sum array built in O(n) lets any range sum be answered with one subtraction in O(1).",
+        "tags": [
+          "array",
+          "prefix-sum"
+        ]
+      }
+    },
+    {
+      "id": "concept-arrays-strings-super",
+      "topic_id": "arrays-strings",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Kadane's algorithm scans the array once keeping a running value cur. What invariant does cur maintain at index i?",
+        "options": [
+          "The maximum subarray sum of the whole array seen so far",
+          "The maximum subarray sum that ends exactly at index i",
+          "The total sum of all elements up to i",
+          "The minimum subarray sum ending at i"
+        ],
+        "answer": "The maximum subarray sum that ends exactly at index i",
+        "explanation": "cur = max(nums[i], cur + nums[i]) tracks the best subarray ending at i; a separate variable tracks the global best.",
+        "tags": [
+          "array",
+          "kadane",
+          "dp"
+        ]
+      }
+    },
+    {
+      "id": "concept-arrays-strings-crazy",
+      "topic_id": "arrays-strings",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "An array has n+1 integers, each in the range [1, n], so at least one value repeats. How do you find a duplicate in O(n) time and O(1) extra space without modifying the array?",
+        "options": [
+          "Sort the array and scan for equal neighbors",
+          "Use a hash set of seen values",
+          "Treat each value as a 'next' pointer and apply Floyd's cycle detection (tortoise and hare) to find the cycle entrance",
+          "Subtract the sum of 1..n from the array sum"
+        ],
+        "answer": "Treat each value as a 'next' pointer and apply Floyd's cycle detection (tortoise and hare) to find the cycle entrance",
+        "explanation": "The mapping i -> nums[i] must contain a cycle whose entrance is a repeated value; Floyd's finds it in O(n) time and O(1) space without mutating the array. (Sum subtraction fails when more than one value repeats.)",
+        "tags": [
+          "array",
+          "cycle-detection",
+          "floyd"
+        ]
+      }
+    },
+    {
+      "id": "concept-sorting-intervals-easy",
+      "topic_id": "sorting-intervals",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What is the worst-case time complexity of efficient comparison-based sorts like merge sort and heap sort?",
+        "options": [
+          "O(n)",
+          "O(n log n)",
+          "O(n^2)",
+          "O(log n)"
+        ],
+        "answer": "O(n log n)",
+        "explanation": "Comparison sorts are bounded below by Omega(n log n); merge sort and heap sort achieve O(n log n) worst case.",
+        "tags": [
+          "sorting",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-sorting-intervals-medium",
+      "topic_id": "sorting-intervals",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Quicksort's worst-case time complexity is O(n log n).",
+        "answer": "false",
+        "explanation": "Quicksort averages O(n log n) but degrades to O(n^2) on adversarial pivots (e.g. already-sorted input with a naive pivot choice).",
+        "tags": [
+          "sorting",
+          "quicksort"
+        ]
+      }
+    },
+    {
+      "id": "concept-sorting-intervals-hard",
+      "topic_id": "sorting-intervals",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "To merge a list of intervals that may overlap, what essential first step makes a single linear pass correct?",
+        "options": [
+          "Sort the intervals by their end time",
+          "Sort the intervals by their start time, then merge while the next start <= the current end",
+          "Remove duplicate intervals first",
+          "Sort the intervals by length"
+        ],
+        "answer": "Sort the intervals by their start time, then merge while the next start <= the current end",
+        "explanation": "Sorting by start guarantees any overlap is with the most recently merged interval, so one pass suffices.",
+        "tags": [
+          "intervals",
+          "sorting"
+        ]
+      }
+    },
+    {
+      "id": "concept-sorting-intervals-super",
+      "topic_id": "sorting-intervals",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Given meeting intervals, you must find the minimum number of rooms so no two overlapping meetings share a room. Which approach is correct and efficient?",
+        "options": [
+          "Sort by start and count total meetings",
+          "Sort start times and end times separately (or use a min-heap of end times); the peak number of simultaneously active meetings is the answer",
+          "Greedily assign each meeting to room 1 unless it overlaps the previous one",
+          "Merge overlapping intervals and count the merged groups"
+        ],
+        "answer": "Sort start times and end times separately (or use a min-heap of end times); the peak number of simultaneously active meetings is the answer",
+        "explanation": "The answer is the maximum overlap depth. A min-heap of end times (or a two-pointer sweep over sorted starts/ends) tracks concurrent meetings in O(n log n).",
+        "tags": [
+          "intervals",
+          "heap",
+          "sweep-line"
+        ]
+      }
+    },
+    {
+      "id": "concept-sorting-intervals-crazy",
+      "topic_id": "sorting-intervals",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "To find the minimum number of intervals to remove so the rest are non-overlapping (interval scheduling), which greedy choice is provably optimal?",
+        "options": [
+          "Repeatedly remove the longest interval",
+          "Sort by start time and keep the earliest-starting intervals",
+          "Sort by end time and greedily keep each interval whose start >= the last kept end; remove the rest",
+          "Remove the intervals with the most overlaps first"
+        ],
+        "answer": "Sort by end time and greedily keep each interval whose start >= the last kept end; remove the rest",
+        "explanation": "Classic activity selection: choosing the earliest-finishing compatible interval leaves the most room for the rest; an exchange argument proves optimality.",
+        "tags": [
+          "intervals",
+          "greedy",
+          "scheduling"
+        ]
+      }
+    },
+    {
+      "id": "concept-stacks-queues-easy",
+      "topic_id": "stacks-queues",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "A stack processes elements in which order?",
+        "options": [
+          "FIFO - first in, first out",
+          "LIFO - last in, first out",
+          "Sorted order",
+          "Random order"
+        ],
+        "answer": "LIFO - last in, first out",
+        "explanation": "A stack pushes and pops from the same end, so the most recently added element is removed first.",
+        "tags": [
+          "stack"
+        ]
+      }
+    },
+    {
+      "id": "concept-stacks-queues-medium",
+      "topic_id": "stacks-queues",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "A queue can be implemented with two stacks so that enqueue and dequeue are both O(1) amortized.",
+        "answer": "true",
+        "explanation": "Push to an 'in' stack; when dequeuing, if the 'out' stack is empty, pour all elements over (reversing order). Each element is moved at most once, giving O(1) amortized per operation.",
+        "tags": [
+          "queue",
+          "stack",
+          "amortized"
+        ]
+      }
+    },
+    {
+      "id": "concept-stacks-queues-hard",
+      "topic_id": "stacks-queues",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "Why is a stack the natural data structure for validating balanced parentheses like '([{}])'?",
+        "options": [
+          "It sorts the brackets",
+          "The most recently opened bracket must be the first one closed, which is exactly LIFO behavior",
+          "It allows random access to any bracket",
+          "It uses less memory than a queue"
+        ],
+        "answer": "The most recently opened bracket must be the first one closed, which is exactly LIFO behavior",
+        "explanation": "Each closing bracket must match the latest unmatched opener; a stack exposes that opener in O(1).",
+        "tags": [
+          "stack",
+          "parentheses"
+        ]
+      }
+    },
+    {
+      "id": "concept-stacks-queues-super",
+      "topic_id": "stacks-queues",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "A monotonic stack solves 'next greater element' for an array in O(n) total. Why is it linear despite the inner while-loop?",
+        "options": [
+          "The inner loop runs at most log n times",
+          "Each element is pushed once and popped at most once, so total push/pop operations are O(n)",
+          "The array is sorted first",
+          "It uses binary search inside the loop"
+        ],
+        "answer": "Each element is pushed once and popped at most once, so total push/pop operations are O(n)",
+        "explanation": "Amortized analysis: across the whole scan there are at most n pushes and n pops, so the nested loop is O(n) overall.",
+        "tags": [
+          "stack",
+          "monotonic",
+          "amortized"
+        ]
+      }
+    },
+    {
+      "id": "concept-stacks-queues-crazy",
+      "topic_id": "stacks-queues",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "To support getMin() in O(1) on a stack alongside push and pop, what is the standard trick?",
+        "options": [
+          "Scan the stack for the minimum on each call",
+          "Keep an auxiliary stack that stores the running minimum, pushing and popping it in lockstep with the main stack",
+          "Sort the stack after each push",
+          "Use a separate min-heap of all elements"
+        ],
+        "answer": "Keep an auxiliary stack that stores the running minimum, pushing and popping it in lockstep with the main stack",
+        "explanation": "The min-stack stores min(new value, current min) on each push and pops with the main stack, giving O(1) push/pop/getMin. (A single stack of (value, min-so-far) pairs works too.)",
+        "tags": [
+          "stack",
+          "min-stack",
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "concept-linked-lists-easy",
+      "topic_id": "linked-lists",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What is an advantage of a singly linked list over a contiguous array?",
+        "options": [
+          "O(1) random access by index",
+          "Inserting or deleting at a known node is O(1) without shifting other elements",
+          "Better cache locality",
+          "Uses less memory per element"
+        ],
+        "answer": "Inserting or deleting at a known node is O(1) without shifting other elements",
+        "explanation": "Given a node reference, splicing in or out is constant time; arrays must shift elements, which is O(n).",
+        "tags": [
+          "linked-list"
+        ]
+      }
+    },
+    {
+      "id": "concept-linked-lists-medium",
+      "topic_id": "linked-lists",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Accessing the k-th element of a singly linked list is O(1).",
+        "answer": "false",
+        "explanation": "Linked lists have no random access; reaching index k requires traversing k nodes, which is O(k).",
+        "tags": [
+          "linked-list",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-linked-lists-hard",
+      "topic_id": "linked-lists",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "How do you detect whether a singly linked list contains a cycle using O(1) extra space?",
+        "options": [
+          "Store every visited node in a hash set",
+          "Floyd's tortoise and hare: advance one pointer by 1 and another by 2; they meet iff there is a cycle",
+          "Reverse the list and compare",
+          "Sort the nodes by memory address"
+        ],
+        "answer": "Floyd's tortoise and hare: advance one pointer by 1 and another by 2; they meet iff there is a cycle",
+        "explanation": "The fast pointer laps the slow one inside any cycle, so they collide; a hash set works too but uses O(n) space.",
+        "tags": [
+          "linked-list",
+          "floyd",
+          "cycle"
+        ]
+      }
+    },
+    {
+      "id": "concept-linked-lists-super",
+      "topic_id": "linked-lists",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "After Floyd's fast/slow pointers meet inside a cycle, how do you locate the node where the cycle begins?",
+        "options": [
+          "Continue moving the fast pointer until it reaches null",
+          "Reset one pointer to the head, then advance both one step at a time; they meet at the cycle's entrance",
+          "The meeting point is always the entrance",
+          "Count the cycle length, then move slow that many steps from the meeting point"
+        ],
+        "answer": "Reset one pointer to the head, then advance both one step at a time; they meet at the cycle's entrance",
+        "explanation": "Distance from head to entrance equals distance from meeting point to entrance (mod cycle length), so two pointers stepping by 1 converge at the start.",
+        "tags": [
+          "linked-list",
+          "floyd",
+          "cycle"
+        ]
+      }
+    },
+    {
+      "id": "concept-linked-lists-crazy",
+      "topic_id": "linked-lists",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "In Floyd's algorithm let the distance from head to the cycle entrance be a, from the entrance to the meeting point be b, with cycle length c. Why does resetting one pointer to the head and stepping both by 1 land them exactly at the entrance?",
+        "options": [
+          "Because a always equals b",
+          "Because at the meeting point slow traveled a+b and fast 2(a+b)=a+b+nc, so a = nc - b; walking a steps from head and a steps from the meeting point both reach the entrance",
+          "Because the cycle length c is always even",
+          "It works only when the list has no cycle"
+        ],
+        "answer": "Because at the meeting point slow traveled a+b and fast 2(a+b)=a+b+nc, so a = nc - b; walking a steps from head and a steps from the meeting point both reach the entrance",
+        "explanation": "From 2(a+b) = a+b+nc we get a = nc - b. A pointer from the head moving a steps reaches the entrance; the pointer from the meeting point moving a = nc - b steps also lands on the entrance.",
+        "tags": [
+          "linked-list",
+          "floyd",
+          "proof"
+        ]
+      }
+    },
+    {
+      "id": "concept-heaps-easy",
+      "topic_id": "heaps",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What does a binary min-heap give you in O(1) time?",
+        "options": [
+          "Deleting an arbitrary element",
+          "Looking at (peeking) the minimum element",
+          "Searching for an arbitrary value",
+          "Sorting all elements"
+        ],
+        "answer": "Looking at (peeking) the minimum element",
+        "explanation": "The minimum is always at the root, so peek is O(1); insertion and pop are O(log n).",
+        "tags": [
+          "heap"
+        ]
+      }
+    },
+    {
+      "id": "concept-heaps-medium",
+      "topic_id": "heaps",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Building a heap from an unsorted array of n elements requires O(n log n) time.",
+        "answer": "false",
+        "explanation": "Bottom-up heapify is O(n); the tighter bound comes from most nodes being shallow (the sum of node heights is O(n)).",
+        "tags": [
+          "heap",
+          "heapify",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-heaps-hard",
+      "topic_id": "heaps",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "To keep the k largest elements of a large stream, which heap should you maintain and why?",
+        "options": [
+          "A max-heap of all elements, popping k at the end",
+          "A min-heap of size k: push each element, and pop the smallest whenever size exceeds k",
+          "A max-heap of size k",
+          "A sorted array, reinserting each element"
+        ],
+        "answer": "A min-heap of size k: push each element, and pop the smallest whenever size exceeds k",
+        "explanation": "The min-heap's root is the smallest of the current top-k, so it is the cheapest to evict; this is O(n log k) time and O(k) space.",
+        "tags": [
+          "heap",
+          "top-k",
+          "streaming"
+        ]
+      }
+    },
+    {
+      "id": "concept-heaps-super",
+      "topic_id": "heaps",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Why is bottom-up heapify O(n) rather than O(n log n)?",
+        "options": [
+          "Because each sift-down is O(1)",
+          "Because nodes at height h number about n/2^(h+1), and summing h * n/2^(h+1) over all heights converges to O(n)",
+          "Because the array is already sorted",
+          "Because only the root is sifted down"
+        ],
+        "answer": "Because nodes at height h number about n/2^(h+1), and summing h * n/2^(h+1) over all heights converges to O(n)",
+        "explanation": "Most nodes are near the leaves with tiny sift-down cost; the weighted sum sum(h * n/2^(h+1)) = O(n), unlike inserting one-by-one which is O(n log n).",
+        "tags": [
+          "heap",
+          "heapify",
+          "analysis"
+        ]
+      }
+    },
+    {
+      "id": "concept-heaps-crazy",
+      "topic_id": "heaps",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "You must report the running median of a stream of numbers after each insertion. What structure gives O(log n) insert and O(1) median?",
+        "options": [
+          "A single balanced BST",
+          "Two heaps: a max-heap for the lower half and a min-heap for the upper half, kept balanced in size",
+          "A sorted list with binary-search insertion",
+          "A min-heap of all elements"
+        ],
+        "answer": "Two heaps: a max-heap for the lower half and a min-heap for the upper half, kept balanced in size",
+        "explanation": "The max-heap's root and min-heap's root straddle the median; rebalancing keeps their sizes within one, so the median is read in O(1) and inserts are O(log n).",
+        "tags": [
+          "heap",
+          "median",
+          "two-heaps"
+        ]
+      }
+    },
+    {
+      "id": "concept-binary-search-easy",
+      "topic_id": "binary-search",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What precondition must hold for classic binary search on an array to be correct?",
+        "options": [
+          "The array must contain only positive numbers",
+          "The array must be sorted (or otherwise monotonic with respect to the search predicate)",
+          "The array must have an even length",
+          "The array must contain no duplicates"
+        ],
+        "answer": "The array must be sorted (or otherwise monotonic with respect to the search predicate)",
+        "explanation": "Binary search relies on monotonicity to discard half the search space each step.",
+        "tags": [
+          "binary-search"
+        ]
+      }
+    },
+    {
+      "id": "concept-binary-search-medium",
+      "topic_id": "binary-search",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Computing the midpoint as low + (high - low) / 2 instead of (low + high) / 2 avoids potential integer overflow in fixed-width integer languages.",
+        "answer": "true",
+        "explanation": "(low + high) can overflow when both are large; low + (high - low)/2 stays within range and is equivalent.",
+        "tags": [
+          "binary-search",
+          "overflow"
+        ]
+      }
+    },
+    {
+      "id": "concept-binary-search-hard",
+      "topic_id": "binary-search",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "'Binary search on the answer' (parametric search) applies when:",
+        "options": [
+          "The input array is already sorted",
+          "There is a monotonic predicate over the candidate answers - feasible below some threshold and infeasible above (or vice versa)",
+          "The answer is always the array's median",
+          "You only need an approximate answer"
+        ],
+        "answer": "There is a monotonic predicate over the candidate answers - feasible below some threshold and infeasible above (or vice versa)",
+        "explanation": "When feasibility is monotonic in the answer, you can binary search the answer space even if the input itself is not sorted (e.g. Koko eating bananas, minimum ship capacity).",
+        "tags": [
+          "binary-search",
+          "parametric"
+        ]
+      }
+    },
+    {
+      "id": "concept-binary-search-super",
+      "topic_id": "binary-search",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "To find the minimum element of a rotated sorted array (no duplicates), how does binary search decide which half to keep?",
+        "options": [
+          "Compare nums[mid] with nums[0]",
+          "Compare nums[mid] with nums[high]: if nums[mid] > nums[high] the minimum is in (mid, high]; otherwise it is in [low, mid]",
+          "Always go left",
+          "Compare nums[mid] with the target"
+        ],
+        "answer": "Compare nums[mid] with nums[high]: if nums[mid] > nums[high] the minimum is in (mid, high]; otherwise it is in [low, mid]",
+        "explanation": "nums[mid] > nums[high] means the rotation point (the minimum) lies to the right of mid; otherwise the right half is sorted and the min is at or left of mid.",
+        "tags": [
+          "binary-search",
+          "rotated-array"
+        ]
+      }
+    },
+    {
+      "id": "concept-binary-search-crazy",
+      "topic_id": "binary-search",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "What is the key idea behind finding the median of two sorted arrays in O(log(min(m, n)))?",
+        "options": [
+          "Merge both arrays and pick the middle element",
+          "Binary search a partition of the smaller array so that everything left of the combined cut <= everything right, then read the median from the four boundary elements",
+          "Binary search the larger array for the smaller array's median",
+          "Use two heaps"
+        ],
+        "answer": "Binary search a partition of the smaller array so that everything left of the combined cut <= everything right, then read the median from the four boundary elements",
+        "explanation": "You search the cut position in the smaller array; the cut in the larger array is fixed by the half-length. Adjust until maxLeft <= minRight on both sides, giving O(log(min(m,n))).",
+        "tags": [
+          "binary-search",
+          "median",
+          "partition"
+        ]
+      }
+    },
+    {
+      "id": "concept-union-find-easy",
+      "topic_id": "union-find",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What question does a Union-Find (disjoint-set) data structure answer efficiently?",
+        "options": [
+          "What is the shortest path between two nodes?",
+          "Are these two elements in the same set / connected component?",
+          "What is the minimum element in a set?",
+          "How many edges does the graph have?"
+        ],
+        "answer": "Are these two elements in the same set / connected component?",
+        "explanation": "Union-Find supports union(a,b) and find(x), answering connectivity queries in near-constant amortized time.",
+        "tags": [
+          "union-find",
+          "connectivity"
+        ]
+      }
+    },
+    {
+      "id": "concept-union-find-medium",
+      "topic_id": "union-find",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "With both union by rank/size and path compression, the amortized cost per Union-Find operation is effectively constant (inverse Ackermann).",
+        "answer": "true",
+        "explanation": "Combining the two optimizations gives O(alpha(n)) amortized per operation, where alpha grows so slowly it is <= 4 for any practical n.",
+        "tags": [
+          "union-find",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-union-find-hard",
+      "topic_id": "union-find",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "What does path compression do during a find() call?",
+        "options": [
+          "It sorts the elements in the set",
+          "It re-points the nodes along the find path directly to the root, flattening the tree for future queries",
+          "It merges two sets",
+          "It deletes the element from the set"
+        ],
+        "answer": "It re-points the nodes along the find path directly to the root, flattening the tree for future queries",
+        "explanation": "Flattening keeps trees shallow so later find() calls on those nodes are nearly O(1).",
+        "tags": [
+          "union-find",
+          "path-compression"
+        ]
+      }
+    },
+    {
+      "id": "concept-union-find-super",
+      "topic_id": "union-find",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Using Union-Find to detect a cycle while adding edges to an undirected graph, a cycle exists exactly when:",
+        "options": [
+          "An edge connects two vertices that are already in the same set (same root)",
+          "An edge connects two different sets",
+          "The number of edges exceeds the number of vertices",
+          "Any vertex has degree greater than 2"
+        ],
+        "answer": "An edge connects two vertices that are already in the same set (same root)",
+        "explanation": "If both endpoints already share a root, adding the edge closes a loop; otherwise union them. This underlies Kruskal's MST cycle check.",
+        "tags": [
+          "union-find",
+          "cycle",
+          "graph"
+        ]
+      }
+    },
+    {
+      "id": "concept-union-find-crazy",
+      "topic_id": "union-find",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "Which statement about Union-Find with union by rank + path compression is precisely correct?",
+        "options": [
+          "Every individual operation is guaranteed O(1) in the worst case",
+          "A sequence of m operations on n elements runs in O(m * alpha(n)) total; alpha(n) <= 4 for all practical n, so it is effectively-constant amortized but not strictly O(1) per operation",
+          "Path compression alone (without union by rank) already gives O(alpha(n)) per operation",
+          "The total cost is O(m log n) and cannot be improved"
+        ],
+        "answer": "A sequence of m operations on n elements runs in O(m * alpha(n)) total; alpha(n) <= 4 for all practical n, so it is effectively-constant amortized but not strictly O(1) per operation",
+        "explanation": "Tarjan's bound is amortized O(alpha(n)), not worst-case O(1) per op. Path compression alone gives O(log n) amortized; the near-constant bound needs both optimizations together.",
+        "tags": [
+          "union-find",
+          "amortized",
+          "analysis"
+        ]
+      }
+    },
+    {
+      "id": "concept-trie-easy",
+      "topic_id": "trie",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What is a trie (prefix tree) especially good at?",
+        "options": [
+          "Storing key-value pairs with O(1) average lookup regardless of key",
+          "Storing strings so that prefix-based queries (does any word start with 'pre'?) are efficient",
+          "Sorting numbers",
+          "Detecting cycles in graphs"
+        ],
+        "answer": "Storing strings so that prefix-based queries (does any word start with 'pre'?) are efficient",
+        "explanation": "Each path from the root spells a prefix, making prefix membership and autocomplete natural.",
+        "tags": [
+          "trie",
+          "prefix"
+        ]
+      }
+    },
+    {
+      "id": "concept-trie-medium",
+      "topic_id": "trie",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "Looking up a word of length L in a trie takes O(L) time regardless of how many words are stored.",
+        "answer": "true",
+        "explanation": "You follow one child per character, so search depends on the word length, not the dictionary size.",
+        "tags": [
+          "trie",
+          "complexity"
+        ]
+      }
+    },
+    {
+      "id": "concept-trie-hard",
+      "topic_id": "trie",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "Compared with a hash set of strings, what can a trie do efficiently that the hash set cannot?",
+        "options": [
+          "Exact-match membership in O(1)",
+          "Answer prefix queries - e.g. count or list all words starting with a given prefix - and find longest common prefixes",
+          "Use less memory in all cases",
+          "Store non-string keys"
+        ],
+        "answer": "Answer prefix queries - e.g. count or list all words starting with a given prefix - and find longest common prefixes",
+        "explanation": "A hash set only answers exact membership; a trie shares prefixes structurally, enabling autocomplete and prefix counting.",
+        "tags": [
+          "trie",
+          "prefix",
+          "comparison"
+        ]
+      }
+    },
+    {
+      "id": "concept-trie-super",
+      "topic_id": "trie",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Autocomplete returns every stored word that begins with a query of length L. What is the time complexity?",
+        "options": [
+          "O(L) total",
+          "O(L) to descend to the prefix node, plus O(total characters in all matching words) to collect them",
+          "O(number of words in the trie)",
+          "O(L log n)"
+        ],
+        "answer": "O(L) to descend to the prefix node, plus O(total characters in all matching words) to collect them",
+        "explanation": "Reaching the prefix node is O(L); enumerating completions costs time proportional to the size of that subtree (the matches you output).",
+        "tags": [
+          "trie",
+          "autocomplete"
+        ]
+      }
+    },
+    {
+      "id": "concept-trie-crazy",
+      "topic_id": "trie",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "In 'Word Search II' (find which of many words appear in a character grid), why build a trie of the words instead of searching the grid once per word?",
+        "options": [
+          "Tries make string comparison O(1)",
+          "A trie lets a single DFS over the grid explore all words' shared prefixes at once and prune branches the moment no word continues that prefix",
+          "Tries sort the words automatically",
+          "It reduces the grid size"
+        ],
+        "answer": "A trie lets a single DFS over the grid explore all words' shared prefixes at once and prune branches the moment no word continues that prefix",
+        "explanation": "Per-word DFS repeats work for shared prefixes; a trie merges them, and dead-end pruning avoids exploring paths no remaining word can match - a large constant-factor and asymptotic win.",
+        "tags": [
+          "trie",
+          "backtracking",
+          "grid"
+        ]
+      }
+    },
+    {
+      "id": "concept-bit-tricks-easy",
+      "topic_id": "bit-tricks",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What does the expression x & 1 evaluate?",
+        "options": [
+          "Whether x is negative",
+          "Whether x is odd (its least-significant bit is set)",
+          "x divided by 2",
+          "Whether x is a power of two"
+        ],
+        "answer": "Whether x is odd (its least-significant bit is set)",
+        "explanation": "Masking with 1 isolates the lowest bit, which is 1 for odd numbers and 0 for even.",
+        "tags": [
+          "bit",
+          "parity"
+        ]
+      }
+    },
+    {
+      "id": "concept-bit-tricks-medium",
+      "topic_id": "bit-tricks",
+      "type": "tf",
+      "difficulty": "medium",
+      "content": {
+        "format": "tf",
+        "question": "The expression x & (x - 1) clears the lowest set bit of x.",
+        "answer": "true",
+        "explanation": "Subtracting 1 flips the lowest set bit and the zeros below it; ANDing with x removes that lowest set bit. (x & (x-1) == 0 also tests powers of two.)",
+        "tags": [
+          "bit",
+          "tricks"
+        ]
+      }
+    },
+    {
+      "id": "concept-bit-tricks-hard",
+      "topic_id": "bit-tricks",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "In an array where every element appears twice except one, which single operation finds the unique element in O(n) time and O(1) space?",
+        "options": [
+          "Sum all elements",
+          "XOR all elements together",
+          "AND all elements together",
+          "Multiply all elements"
+        ],
+        "answer": "XOR all elements together",
+        "explanation": "XOR is associative and commutative and a ^ a = 0, so paired values cancel and the lone element remains.",
+        "tags": [
+          "bit",
+          "xor"
+        ]
+      }
+    },
+    {
+      "id": "concept-bit-tricks-super",
+      "topic_id": "bit-tricks",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "Brian Kernighan's popcount repeatedly does x &= x - 1 and counts iterations. How many iterations does it run?",
+        "options": [
+          "Always 32",
+          "Once per set bit in x (i.e. equal to the popcount)",
+          "log2(x) times",
+          "Once per bit position, set or not"
+        ],
+        "answer": "Once per set bit in x (i.e. equal to the popcount)",
+        "explanation": "Each iteration clears exactly one set bit, so the loop runs as many times as there are 1-bits - faster than checking all bit positions when x is sparse.",
+        "tags": [
+          "bit",
+          "popcount"
+        ]
+      }
+    },
+    {
+      "id": "concept-bit-tricks-crazy",
+      "topic_id": "bit-tricks",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "Every element in an array appears exactly three times except one that appears once. Which bitwise approach finds the unique element in O(n) time and O(1) space?",
+        "options": [
+          "XOR all elements together",
+          "For each of the 32 bit positions, count set bits across all numbers and take the count modulo 3; bits with remainder 1 form the answer",
+          "Sort and check the middle element",
+          "AND all elements then negate"
+        ],
+        "answer": "For each of the 32 bit positions, count set bits across all numbers and take the count modulo 3; bits with remainder 1 form the answer",
+        "explanation": "Triplets contribute multiples of 3 to each bit's count; the leftover bits (count mod 3 == 1) belong to the unique element. A two-variable 'ones/twos' bitmask achieves the same in one pass.",
+        "tags": [
+          "bit",
+          "counting"
+        ]
+      }
+    },
+    {
+      "id": "concept-advanced-system-design-easy",
+      "topic_id": "advanced-system-design",
+      "type": "mcq",
+      "difficulty": "easy",
+      "content": {
+        "format": "mcq",
+        "question": "What does horizontal scaling mean?",
+        "options": [
+          "Adding more CPU or RAM to a single server",
+          "Adding more servers/nodes and distributing load across them",
+          "Compressing data to save disk space",
+          "Rewriting the app in a faster language"
+        ],
+        "answer": "Adding more servers/nodes and distributing load across them",
+        "explanation": "Horizontal scaling (scale-out) adds machines; vertical scaling (scale-up) makes one machine bigger. Scale-out is key to fault tolerance and near-linear capacity growth.",
+        "tags": [
+          "scaling",
+          "fundamentals"
+        ]
+      }
+    },
+    {
+      "id": "concept-advanced-system-design-medium",
+      "topic_id": "advanced-system-design",
+      "type": "mcq",
+      "difficulty": "medium",
+      "content": {
+        "format": "mcq",
+        "question": "By the CAP theorem, when a network partition occurs in a distributed system, you must trade off between which two properties?",
+        "options": [
+          "Consistency and Availability",
+          "Latency and Throughput",
+          "Durability and Performance",
+          "Security and Scalability"
+        ],
+        "answer": "Consistency and Availability",
+        "explanation": "During a partition (P), a system can either keep responding with possibly-stale data (AP) or refuse to serve to preserve consistency (CP). You cannot have both C and A under a partition.",
+        "tags": [
+          "cap",
+          "consistency",
+          "availability"
+        ]
+      }
+    },
+    {
+      "id": "concept-advanced-system-design-hard",
+      "topic_id": "advanced-system-design",
+      "type": "mcq",
+      "difficulty": "hard",
+      "content": {
+        "format": "mcq",
+        "question": "What problem does consistent hashing solve that plain hash(key) % N does not?",
+        "options": [
+          "It makes hashing cryptographically secure",
+          "When the number of nodes N changes, it remaps only about K/N keys instead of nearly all of them",
+          "It eliminates hash collisions entirely",
+          "It sorts keys across nodes"
+        ],
+        "answer": "When the number of nodes N changes, it remaps only about K/N keys instead of nearly all of them",
+        "explanation": "Modulo hashing reshuffles almost every key when N changes; consistent hashing places nodes and keys on a ring so adding or removing a node only moves keys in one arc (virtual nodes balance load).",
+        "tags": [
+          "consistent-hashing",
+          "sharding"
+        ]
+      }
+    },
+    {
+      "id": "concept-advanced-system-design-super",
+      "topic_id": "advanced-system-design",
+      "type": "mcq",
+      "difficulty": "super hard",
+      "content": {
+        "format": "mcq",
+        "question": "A payment API may receive the same 'charge' request multiple times due to client retries. What is the standard way to make the operation safe under retries?",
+        "options": [
+          "Wrap the handler in a database transaction",
+          "Require an idempotency key per logical request; store the first result and return it for any retry with the same key",
+          "Serve the API only over HTTPS",
+          "Add a rate limiter in front of the endpoint"
+        ],
+        "answer": "Require an idempotency key per logical request; store the first result and return it for any retry with the same key",
+        "explanation": "Idempotency keys let the server detect duplicates and return the original outcome instead of charging twice - essential under at-least-once delivery and unreliable networks.",
+        "tags": [
+          "idempotency",
+          "reliability",
+          "api"
+        ]
+      }
+    },
+    {
+      "id": "concept-advanced-system-design-crazy",
+      "topic_id": "advanced-system-design",
+      "type": "mcq",
+      "difficulty": "crazy hard",
+      "content": {
+        "format": "mcq",
+        "question": "In a quorum-replicated store with N replicas, requiring R replicas to acknowledge a read and W to acknowledge a write, what condition guarantees a read always observes the most recent committed write (strong consistency)?",
+        "options": [
+          "R = W = 1",
+          "R + W > N",
+          "R + W = N",
+          "R > W"
+        ],
+        "answer": "R + W > N",
+        "explanation": "If read and write quorums overlap (R + W > N), every read set intersects the latest write set by at least one replica, so the freshest value is seen. Tuning R and W trades read vs write latency against consistency (e.g. Dynamo-style stores).",
+        "tags": [
+          "quorum",
+          "consistency",
+          "replication"
+        ]
       }
     }
   ]

@@ -30,7 +30,10 @@ export function CliToolChecker({ variant = "full" }: CliToolCheckerProps) {
   }, []);
 
   useEffect(() => {
-    scan();
+    const scanTimer = window.setTimeout(() => {
+      void scan();
+    }, 0);
+    return () => window.clearTimeout(scanTimer);
   }, [scan]);
 
   if (variant === "compact") {
@@ -81,13 +84,13 @@ export function CliToolChecker({ variant = "full" }: CliToolCheckerProps) {
             key={agent.name}
             className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[var(--color-surface-container-lowest)]"
           >
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-title-lg">{agent.label}</p>
               <p className="text-xs text-[var(--color-on-surface-variant)] font-mono">
                 {agent.command}
               </p>
               {agent.path && (
-                <p className="text-xs text-[var(--color-on-surface-variant)] mt-1 truncate max-w-md">
+                <p className="text-xs text-[var(--color-on-surface-variant)] mt-1 truncate max-w-full">
                   {agent.path}
                 </p>
               )}

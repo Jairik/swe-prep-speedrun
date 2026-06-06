@@ -131,6 +131,18 @@ export interface AgentHealthResponse {
   any_available: boolean;
 }
 
+export type QuestionDifficulty =
+  | "easy"
+  | "medium"
+  | "hard"
+  | "super hard"
+  | "crazy hard";
+
+export interface AgentResponse {
+  summary: string;
+  contents: string;
+}
+
 export async function fetchAgentHealth(): Promise<AgentHealthResponse> {
   const res = await fetch(`${BASE}/agents/health`);
   return res.json();
@@ -139,12 +151,17 @@ export async function fetchAgentHealth(): Promise<AgentHealthResponse> {
 export async function generateLessonQuestions(
   topicId: string,
   count: number,
-  preferredAgent = "auto"
+  preferredAgent = "auto",
+  difficulty: QuestionDifficulty = "medium"
 ): Promise<{ created: number; item_ids: string[]; agent: string }> {
   const res = await fetch(`${BASE}/topics/${topicId}/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ count, preferred_agent: preferredAgent }),
+    body: JSON.stringify({
+      count,
+      preferred_agent: preferredAgent,
+      difficulty,
+    }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
@@ -163,11 +180,21 @@ export function streamAgent(
     user_answer?: string;
     user_code?: string;
     preferred_agent?: string;
+    regenerate?: boolean;
   },
-  onChunk: (text: string) => void,
+  onResponse: (response: AgentResponse) => void,
   onDone: () => void
 ): () => void {
   const controller = new AbortController();
+  let finished = false;
+  let fallbackText = "";
+
+  const finish = () => {
+    if (!finished) {
+      finished = true;
+      onDone();
+    }
+  };
 
   fetch(`${BASE}/agent/${action}`, {
     method: "POST",
@@ -175,8 +202,14 @@ export function streamAgent(
     body: JSON.stringify({ ...body, action }),
     signal: controller.signal,
   }).then(async (res) => {
+    if (!res.ok) {
+      throw new Error((await res.text()) || res.statusText);
+    }
     const reader = res.body?.getReader();
-    if (!reader) return;
+    if (!reader) {
+      finish();
+      return;
+    }
     const decoder = new TextDecoder();
     let buffer = "";
     while (true) {
@@ -189,15 +222,29 @@ export function streamAgent(
         if (line.startsWith("data: ")) {
           try {
             const data = JSON.parse(line.slice(6));
-            if (data.done) onDone();
-            else if (data.text) onChunk(data.text);
+            if (data.done) {
+              finish();
+            } else if (data.response) {
+              onResponse(data.response);
+            } else if (data.text) {
+              fallbackText += data.text;
+              onResponse({ summary: "", contents: fallbackText });
+            }
           } catch {
             /* skip malformed */
           }
         }
       }
     }
-    onDone();
+    finish();
+  }).catch((error) => {
+    if (error instanceof Error && error.name !== "AbortError") {
+      onResponse({
+        summary: "Agent request failed.",
+        contents: error.message,
+      });
+    }
+    finish();
   });
 
   return () => controller.abort();
