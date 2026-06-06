@@ -1,0 +1,24 @@
+# Local progress database
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+
+# Node / Bun
+node_modules/
+frontend/node_modules/
+frontend/dist/
+bun.lockb
+
+# IDE / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Env
+.env
+.env.local

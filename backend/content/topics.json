@@ -1,0 +1,33 @@
+{
+  "topics": [
+    {"id": "complexity", "track": "conceptual", "name": "Complexity Analysis", "priority": "must-have", "sort_order": 1},
+    {"id": "arrays-strings", "track": "conceptual", "name": "Arrays and Strings", "priority": "must-have", "sort_order": 2},
+    {"id": "hash-maps", "track": "conceptual", "name": "Hash Maps and Sets", "priority": "must-have", "sort_order": 3},
+    {"id": "sorting-intervals", "track": "conceptual", "name": "Sorting and Intervals", "priority": "must-have", "sort_order": 4},
+    {"id": "two-pointers", "track": "conceptual", "name": "Two Pointers and Sliding Window", "priority": "must-have", "sort_order": 5},
+    {"id": "stacks-queues", "track": "conceptual", "name": "Stacks and Queues", "priority": "must-have", "sort_order": 6},
+    {"id": "trees-graphs", "track": "conceptual", "name": "Trees and Graphs", "priority": "must-have", "sort_order": 7},
+    {"id": "recursion-dp", "track": "conceptual", "name": "Recursion and DP", "priority": "must-have", "sort_order": 8},
+    {"id": "language-fluency", "track": "conceptual", "name": "Language Fluency", "priority": "must-have", "sort_order": 9},
+    {"id": "system-design", "track": "conceptual", "name": "Basic System Design", "priority": "must-have", "sort_order": 10},
+    {"id": "linked-lists", "track": "conceptual", "name": "Linked Lists", "priority": "important", "sort_order": 11},
+    {"id": "heaps", "track": "conceptual", "name": "Heaps / Priority Queues", "priority": "important", "sort_order": 12},
+    {"id": "binary-search", "track": "conceptual", "name": "Binary Search", "priority": "important", "sort_order": 13},
+    {"id": "union-find", "track": "conceptual", "name": "Union-Find", "priority": "nice-to-have", "sort_order": 14},
+    {"id": "trie", "track": "conceptual", "name": "Trie", "priority": "nice-to-have", "sort_order": 15},
+    {"id": "bit-tricks", "track": "conceptual", "name": "Bit Tricks", "priority": "nice-to-have", "sort_order": 16},
+
+    {"id": "coding-complexity", "track": "coding", "name": "Complexity Analysis", "priority": "must-have", "sort_order": 1},
+    {"id": "coding-arrays", "track": "coding", "name": "Arrays and Strings", "priority": "must-have", "sort_order": 2},
+    {"id": "coding-hash-maps", "track": "coding", "name": "Hash Maps and Sets", "priority": "must-have", "sort_order": 3},
+    {"id": "coding-intervals", "track": "coding", "name": "Sorting and Intervals", "priority": "must-have", "sort_order": 4},
+    {"id": "coding-sliding-window", "track": "coding", "name": "Two Pointers and Sliding Window", "priority": "must-have", "sort_order": 5},
+    {"id": "coding-stacks", "track": "coding", "name": "Stacks and Queues", "priority": "must-have", "sort_order": 6},
+    {"id": "coding-graphs", "track": "coding", "name": "Trees and Graphs", "priority": "must-have", "sort_order": 7},
+    {"id": "coding-dp", "track": "coding", "name": "Recursion and DP", "priority": "must-have", "sort_order": 8},
+    {"id": "coding-fluency", "track": "coding", "name": "Language Fluency", "priority": "must-have", "sort_order": 9},
+    {"id": "coding-linked-lists", "track": "coding", "name": "Linked Lists", "priority": "important", "sort_order": 10},
+    {"id": "coding-heaps", "track": "coding", "name": "Heaps / Priority Queues", "priority": "important", "sort_order": 11},
+    {"id": "coding-binary-search", "track": "coding", "name": "Binary Search", "priority": "important", "sort_order": 12}
+  ]
+}

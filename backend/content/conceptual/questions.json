@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "id": "concept-hash-map-two-sum",
+      "topic_id": "hash-maps",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "Why is a hash map better than nested loops for Two Sum?",
+        "options": [
+          "It uses less memory always",
+          "It reduces repeated searches by trading space for O(1) lookup, dropping time from O(n²) to O(n)",
+          "It sorts the array first",
+          "It only works for sorted arrays"
+        ],
+        "answer": "It reduces repeated searches by trading space for O(1) lookup, dropping time from O(n²) to O(n)",
+        "explanation": "Hash maps let you check complements in constant time instead of scanning the whole array for each element.",
+        "tags": ["hash-map", "lookup"]
+      }
+    },
+    {
+      "id": "concept-sliding-window",
+      "topic_id": "two-pointers",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "When do you use a sliding window?",
+        "options": [
+          "When the array is sorted",
+          "When the problem involves a contiguous subarray/substring and you can maintain an invariant while expanding or shrinking boundaries",
+          "Only for tree problems",
+          "When you need O(log n) search"
+        ],
+        "answer": "When the problem involves a contiguous subarray/substring and you can maintain an invariant while expanding or shrinking boundaries",
+        "explanation": "Sliding window applies when the answer lives in a contiguous range and window boundaries can move based on a maintained invariant.",
+        "tags": ["sliding-window"]
+      }
+    },
+    {
+      "id": "concept-bfs-dfs",
+      "topic_id": "trees-graphs",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "What is the difference between BFS and DFS?",
+        "options": [
+          "BFS uses a stack; DFS uses a queue",
+          "BFS explores by layers (shortest unweighted paths); DFS is natural for exhaustive traversal and recursion",
+          "They are identical for trees",
+          "DFS is always faster"
+        ],
+        "answer": "BFS explores by layers (shortest unweighted paths); DFS is natural for exhaustive traversal and recursion",
+        "explanation": "BFS uses a queue for level-order exploration; DFS uses a stack/recursion for depth-first exploration.",
+        "tags": ["bfs", "dfs"]
+      }
+    },
+    {
+      "id": "concept-js-sort",
+      "topic_id": "language-fluency",
+      "type": "tf",
+      "difficulty": "foundations",
+      "content": {
+        "format": "tf",
+        "question": "JavaScript's default Array.sort() compares numbers correctly without a comparator.",
+        "answer": "false",
+        "explanation": "Default sort() compares strings and mutates in place; numeric sorts need a comparator like (a, b) => a - b.",
+        "tags": ["javascript", "sort"]
+      }
+    },
+    {
+      "id": "concept-python-deque",
+      "topic_id": "language-fluency",
+      "type": "tf",
+      "difficulty": "foundations",
+      "content": {
+        "format": "tf",
+        "question": "collections.deque is preferred over a Python list for BFS queues because it supports fast appends and pops on both ends.",
+        "answer": "true",
+        "explanation": "list.pop(0) is O(n); deque.popleft() is O(1).",
+        "tags": ["python", "deque"]
+      }
+    },
+    {
+      "id": "concept-memoization",
+      "topic_id": "recursion-dp",
+      "type": "fill_blank",
+      "difficulty": "foundations",
+      "content": {
+        "format": "fill_blank",
+        "question": "Memoization caches previously computed results to avoid recomputation in recursive problems with overlapping ____.",
+        "answer": "subproblems",
+        "acceptable_answers": ["subproblems", "sub-problems", "overlapping subproblems"],
+        "explanation": "DP and memoization both exploit overlapping substructure.",
+        "tags": ["dp", "memoization"]
+      }
+    },
+    {
+      "id": "concept-sql-nosql",
+      "topic_id": "system-design",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "How would you choose between SQL and NoSQL at a junior level?",
+        "options": [
+          "Always use NoSQL for scale",
+          "Start from access patterns and data relationships: relational for structured queries; NoSQL for flexible schema",
+          "SQL is deprecated",
+          "NoSQL has no consistency tradeoffs"
+        ],
+        "answer": "Start from access patterns and data relationships: relational for structured queries; NoSQL for flexible schema",
+        "explanation": "Junior system design starts with how data is read/written, not buzzwords.",
+        "tags": ["system-design", "databases"]
+      }
+    },
+    {
+      "id": "concept-load-balancer",
+      "topic_id": "system-design",
+      "type": "fill_blank",
+      "difficulty": "foundations",
+      "content": {
+        "format": "fill_blank",
+        "question": "A load balancer accepts incoming traffic, routes requests to healthy targets, and helps maintain ____ across zones.",
+        "answer": "availability",
+        "acceptable_answers": ["availability", "high availability"],
+        "explanation": "Load balancers distribute traffic and skip unhealthy instances.",
+        "tags": ["system-design", "load-balancer"]
+      }
+    },
+    {
+      "id": "concept-cache-aside",
+      "topic_id": "system-design",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "What is cache-aside?",
+        "options": [
+          "Write directly to cache only",
+          "Read cache first; on miss, fetch from DB, populate cache, return result",
+          "Delete cache on every write",
+          "Use cache as primary database"
+        ],
+        "answer": "Read cache first; on miss, fetch from DB, populate cache, return result",
+        "explanation": "Cache-aside is the most common read pattern: application manages cache population.",
+        "tags": ["system-design", "caching"]
+      }
+    },
+    {
+      "id": "concept-communication",
+      "topic_id": "complexity",
+      "type": "tf",
+      "difficulty": "foundations",
+      "content": {
+        "format": "tf",
+        "question": "Communication skills are part of technical interviews because candidates solve problems while explaining reasoning.",
+        "answer": "true",
+        "explanation": "Live interviews evaluate think-aloud and collaboration, not just final code.",
+        "tags": ["communication"]
+      }
+    },
+    {
+      "id": "concept-optimize",
+      "topic_id": "complexity",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "How should you answer 'Can you optimize this?'",
+        "options": [
+          "Rewrite in another language",
+          "State current complexity, identify bottleneck, propose better structure/invariant, explain space/time tradeoff",
+          "Add more comments",
+          "Use recursion always"
+        ],
+        "answer": "State current complexity, identify bottleneck, propose better structure/invariant, explain space/time tradeoff",
+        "explanation": "Interviewers want structured reasoning about complexity improvements.",
+        "tags": ["complexity", "optimization"]
+      }
+    },
+    {
+      "id": "concept-stuck",
+      "topic_id": "complexity",
+      "type": "mcq",
+      "difficulty": "foundations",
+      "content": {
+        "format": "mcq",
+        "question": "What should you do if you get stuck in a live interview?",
+        "options": [
+          "Stay silent and think",
+          "Narrate what you know, test a smaller case, restate the invariant, propose the safest next step",
+          "Ask to skip immediately",
+          "Copy a known solution"
+        ],
+        "answer": "Narrate what you know, test a smaller case, restate the invariant, propose the safest next step",
+        "explanation": "Communication and methodical debugging signal seniority even when stuck.",
+        "tags": ["communication", "interview-strategy"]
+      }
+    }
+  ]
+}

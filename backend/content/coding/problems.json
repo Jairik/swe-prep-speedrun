@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "id": "code-two-sum-fill",
+      "topic_id": "coding-hash-maps",
+      "type": "fill_blank",
+      "difficulty": "foundations",
+      "content": {
+        "prompt": "Given an integer array nums and target, return indices of two numbers that add up to target. Complete the blanks.",
+        "hints": ["Use a hash map for complement lookup", "Store value -> index as you scan"],
+        "scaffold_python": "def two_sum(nums, target):\n    first_index = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in first_index:\n            return [first_index[need], i]\n        # BLANK: store current value's index\n    return []",
+        "scaffold_cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> firstIndex;\n    for (int i = 0; i < nums.size(); i++) {\n        int need = target - nums[i];\n        if (firstIndex.count(need)) {\n            return {firstIndex[need], i};\n        }\n        // BLANK: store current value's index\n    }\n    return {};\n}",
+        "reference_python": "def two_sum(nums, target):\n    first_index = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in first_index:\n            return [first_index[need], i]\n        first_index[x] = i\n    return []",
+        "reference_cpp": "vector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> firstIndex;\n    for (int i = 0; i < (int)nums.size(); i++) {\n        int need = target - nums[i];\n        if (firstIndex.count(need)) return {firstIndex[need], i};\n        firstIndex[nums[i]] = i;\n    }\n    return {};\n}",
+        "tests_python": "import unittest\nfrom solution import two_sum\n\nclass TestTwoSum(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(sorted(two_sum([2, 7, 11, 15], 9)), [0, 1])\n    def test_duplicates(self):\n        self.assertEqual(sorted(two_sum([3, 3], 6)), [0, 1])\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {2,7,11,15};\n    auto r = twoSum(a, 9);\n    assert(r.size() == 2);\n    vector<int> b = {3,3};\n    auto r2 = twoSum(b, 6);\n    assert(r2.size() == 2);\n}",
+        "tags": ["hash-map", "array"]
+      }
+    },
+    {
+      "id": "code-longest-substring-explain",
+      "topic_id": "coding-sliding-window",
+      "type": "explain_code",
+      "difficulty": "core",
+      "content": {
+        "prompt": "Explain how this solution finds the longest substring without repeating characters.",
+        "reference_python": "def length_of_longest_substring(s):\n    last_seen = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+        "reference_cpp": "int lengthOfLongestSubstring(string s) {\n    unordered_map<char,int> lastSeen;\n    int left = 0, best = 0;\n    for (int right = 0; right < (int)s.size(); right++) {\n        char ch = s[right];\n        if (lastSeen.count(ch) && lastSeen[ch] >= left)\n            left = lastSeen[ch] + 1;\n        lastSeen[ch] = right;\n        best = max(best, right - left + 1);\n    }\n    return best;\n}",
+        "tags": ["sliding-window", "string"]
+      }
+    },
+    {
+      "id": "code-merge-intervals-fill",
+      "topic_id": "coding-intervals",
+      "type": "fill_blank",
+      "difficulty": "core",
+      "content": {
+        "prompt": "Given intervals, merge overlaps. Complete the merge logic.",
+        "hints": ["Sort by start time", "Extend last interval when overlap occurs"],
+        "scaffold_python": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n    intervals.sort(key=lambda p: p[0])\n    merged = [intervals[0][:]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            # BLANK: extend the merged interval\n        else:\n            merged.append([start, end])\n    return merged",
+        "scaffold_cpp": "vector<vector<int>> mergeIntervals(vector<vector<int>>& intervals) {\n    if (intervals.empty()) return {};\n    sort(intervals.begin(), intervals.end());\n    vector<vector<int>> merged = {intervals[0]};\n    for (int i = 1; i < intervals.size(); i++) {\n        auto& last = merged.back();\n        if (intervals[i][0] <= last[1]) {\n            // BLANK\n        } else merged.push_back(intervals[i]);\n    }\n    return merged;\n}",
+        "reference_python": "def merge_intervals(intervals):\n    if not intervals: return []\n    intervals.sort(key=lambda p: p[0])\n    merged = [intervals[0][:]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+        "reference_cpp": "vector<vector<int>> mergeIntervals(vector<vector<int>>& intervals) {\n    if (intervals.empty()) return {};\n    sort(intervals.begin(), intervals.end());\n    vector<vector<int>> merged = {intervals[0]};\n    for (int i = 1; i < (int)intervals.size(); i++) {\n        auto& last = merged.back();\n        if (intervals[i][0] <= last[1]) last[1] = max(last[1], intervals[i][1]);\n        else merged.push_back(intervals[i]);\n    }\n    return merged;\n}",
+        "tests_python": "import unittest\nfrom solution import merge_intervals\n\nclass TestMerge(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(merge_intervals([[1,3],[2,6],[8,10],[9,12]]), [[1,6],[8,12]])\n    def test_touch(self):\n        self.assertEqual(merge_intervals([[1,4],[4,5]]), [[1,5]])\n",
+        "tests_cpp": "void run_tests() {\n    vector<vector<int>> a = {{1,3},{2,6},{8,10},{9,12}};\n    auto r = mergeIntervals(a);\n    assert(r.size() == 2);\n    vector<vector<int>> b = {{1,4},{4,5}};\n    auto r2 = mergeIntervals(b);\n    assert(r2[0][1] == 5);\n}",
+        "tags": ["intervals", "sorting"]
+      }
+    },
+    {
+      "id": "code-level-order-walkthrough",
+      "topic_id": "coding-graphs",
+      "type": "walkthrough",
+      "difficulty": "core",
+      "content": {
+        "prompt": "Binary Tree Level Order Traversal — follow the steps to implement BFS.",
+        "steps": [
+          "If root is null, return empty list",
+          "Initialize a queue with root",
+          "While queue not empty: snapshot queue size, process that many nodes as one level",
+          "Enqueue left and right children when non-null"
+        ],
+        "reference_python": "from collections import deque\n\ndef level_order(root):\n    if root is None: return []\n    q = deque([root])\n    result = []\n    while q:\n        level = []\n        for _ in range(len(q)):\n            node = q.popleft()\n            level.append(node.val)\n            if node.left: q.append(node.left)\n            if node.right: q.append(node.right)\n        result.append(level)\n    return result",
+        "tags": ["bfs", "tree"]
+      }
+    },
+    {
+      "id": "code-num-islands-explain",
+      "topic_id": "coding-graphs",
+      "type": "explain_code",
+      "difficulty": "core",
+      "content": {
+        "prompt": "Explain how this grid DFS solution counts islands.",
+        "reference_python": "def num_islands(grid):\n    if not grid or not grid[0]: return 0\n    rows, cols = len(grid), len(grid[0])\n    islands = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != '1': continue\n            islands += 1\n            stack = [(r, c)]\n            grid[r][c] = '0'\n            while stack:\n                cr, cc = stack.pop()\n                for nr, nc in ((cr+1,cc),(cr-1,cc),(cr,cc+1),(cr,cc-1)):\n                    if 0<=nr<rows and 0<=nc<cols and grid[nr][nc]=='1':\n                        grid[nr][nc] = '0'\n                        stack.append((nr, nc))\n    return islands",
+        "tags": ["graph", "dfs", "grid"]
+      }
+    },
+    {
+      "id": "code-coin-change-fill",
+      "topic_id": "coding-dp",
+      "type": "fill_blank",
+      "difficulty": "core",
+      "content": {
+        "prompt": "Return fewest coins to make amount, or -1 if impossible. Complete the DP recurrence.",
+        "hints": ["dp[0] = 0", "For each total, try each coin"],
+        "scaffold_python": "def coin_change(coins, amount):\n    inf = amount + 1\n    dp = [0] + [inf] * amount\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                # BLANK: update dp[total]\n    return -1 if dp[amount] == inf else dp[amount]",
+        "scaffold_cpp": "int coinChange(vector<int>& coins, int amount) {\n    int inf = amount + 1;\n    vector<int> dp(amount + 1, inf);\n    dp[0] = 0;\n    for (int total = 1; total <= amount; total++) {\n        for (int coin : coins) {\n            if (coin <= total) {\n                // BLANK\n            }\n        }\n    }\n    return dp[amount] == inf ? -1 : dp[amount];\n}",
+        "reference_python": "def coin_change(coins, amount):\n    inf = amount + 1\n    dp = [0] + [inf] * amount\n    for total in range(1, amount + 1):\n        for coin in coins:\n            if coin <= total:\n                dp[total] = min(dp[total], dp[total - coin] + 1)\n    return -1 if dp[amount] == inf else dp[amount]",
+        "reference_cpp": "int coinChange(vector<int>& coins, int amount) {\n    int inf = amount + 1;\n    vector<int> dp(amount + 1, inf);\n    dp[0] = 0;\n    for (int t = 1; t <= amount; t++)\n        for (int c : coins)\n            if (c <= t) dp[t] = min(dp[t], dp[t - c] + 1);\n    return dp[amount] == inf ? -1 : dp[amount];\n}",
+        "tests_python": "import unittest\nfrom solution import coin_change\n\nclass TestCoin(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(coin_change([1,2,5], 11), 3)\n    def test_impossible(self):\n        self.assertEqual(coin_change([2], 3), -1)\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> c = {1,2,5};\n    assert(coinChange(c, 11) == 3);\n    vector<int> c2 = {2};\n    assert(coinChange(c2, 3) == -1);\n}",
+        "tags": ["dp", "tabulation"]
+      }
+    },
+    {
+      "id": "code-neighbor-sums-fill",
+      "topic_id": "coding-arrays",
+      "type": "fill_blank",
+      "difficulty": "foundations",
+      "content": {
+        "prompt": "Return array where each element is sum of itself and immediate neighbors (missing neighbors = 0).",
+        "hints": ["Preallocate output", "Handle first/last indices"],
+        "scaffold_python": "def neighbor_sums(nums):\n    n = len(nums)\n    out = [0] * n\n    for i in range(n):\n        out[i] = nums[i]\n        if i > 0:\n            # BLANK: add left neighbor\n        if i + 1 < n:\n            # BLANK: add right neighbor\n    return out",
+        "scaffold_cpp": "vector<int> neighborSums(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> out(n, 0);\n    for (int i = 0; i < n; i++) {\n        out[i] = nums[i];\n        if (i > 0) out[i] += nums[i-1];\n        if (i + 1 < n) out[i] += nums[i+1];\n    }\n    return out;\n}",
+        "reference_python": "def neighbor_sums(nums):\n    n = len(nums)\n    out = [0] * n\n    for i in range(n):\n        out[i] = nums[i]\n        if i > 0: out[i] += nums[i-1]\n        if i + 1 < n: out[i] += nums[i+1]\n    return out",
+        "reference_cpp": "vector<int> neighborSums(vector<int>& nums) {\n    int n = nums.size();\n    vector<int> out(n, 0);\n    for (int i = 0; i < n; i++) {\n        out[i] = nums[i];\n        if (i > 0) out[i] += nums[i-1];\n        if (i + 1 < n) out[i] += nums[i+1];\n    }\n    return out;\n}",
+        "tests_python": "import unittest\nfrom solution import neighbor_sums\n\nclass TestNeighbor(unittest.TestCase):\n    def test_example(self):\n        self.assertEqual(neighbor_sums([4,0,1,-2,3]), [4,5,-1,2,1])\n    def test_empty(self):\n        self.assertEqual(neighbor_sums([]), [])\n",
+        "tests_cpp": "void run_tests() {\n    vector<int> a = {4,0,1,-2,3};\n    auto r = neighborSums(a);\n    assert(r[1] == 5);\n    vector<int> e;\n    auto r2 = neighborSums(e);\n    assert(r2.empty());\n}",
+        "tags": ["array", "implementation"]
+      }
+    }
+  ]
+}
